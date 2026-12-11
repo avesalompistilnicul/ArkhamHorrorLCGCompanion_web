@@ -108,3 +108,36 @@ describe('story', () => {
     expect(queen([])).toEqual(['Intro 1', 'Intro 3']);
   });
 });
+
+describe('scenario setup from the guides', () => {
+  it('every scenario has its guide setup, with icons and symbols that exist', async () => {
+    const { guideSetup, guideSteps, SETUP_VARIANTS } = await import('../src/model/setup');
+    const fs = await import('node:fs');
+    for (const def of CAMPAIGNS) {
+      for (const step of def.steps.filter((s) => s.kind === 'scenario')) {
+        const keys = SETUP_VARIANTS[step.id]?.map((v) => v.key) ?? [step.id];
+        for (const key of keys) {
+          const setup = guideSetup(def.id, key);
+          expect(setup, `${def.id}/${key}`).toBeTruthy();
+          const steps = guideSteps(setup!);
+          expect(steps[0].text).toMatch(/^Gather/);
+          expect(steps[steps.length - 1].text).toMatch(/^You are now ready to begin/);
+          for (const b of setup!.blocks!) {
+            if (b.kind === 'sets') for (const s of b.sets) expect(s.icon && fs.existsSync(`public/img/sets/${s.icon}.svg`), `${key}: ${s.name}`).toBeTruthy();
+            else for (const g of b.text.matchAll(/\{g:([\w-]+)\}/g)) expect(fs.existsSync(`public/img/glyphs/${g[1]}.svg`), g[1]).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it('points out the lines that apply to this game', async () => {
+    const { applies } = await import('../src/model/setup');
+    expect(applies('If you are playing on Easy or Standard difficulty, put each Dawn location into play.', { difficulty: 'standard' })).toBe(true);
+    expect(applies('If you are playing on Hard or Expert difficulty, put each Dusk location into play.', { difficulty: 'standard' })).toBe(false);
+    expect(applies('…exactly 2, spawn 1 Suspicious Guest at the Study and 1 at the Office.', { players: 2 })).toBe(true);
+    expect(applies('Additionally, if there are 3 or 4 investigators, gather all cards from the following encounter set:', { players: 2 })).toBe(false);
+    expect(applies('If Miskatonic University burned, put Miskatonic University (In Flames) into play.', { notes: ['Miskatonic University burned.'] })).toBe(true);
+    expect(applies('Shuffle the remaining encounter cards.', { difficulty: 'easy', players: 2 })).toBeUndefined();
+  });
+});

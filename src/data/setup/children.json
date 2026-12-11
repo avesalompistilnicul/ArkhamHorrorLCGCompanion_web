@@ -1,0 +1,539 @@
+{
+ "river-of-blood": {
+  "page": 7,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "River of Blood",
+      "icon": "river-of-blood"
+     },
+     {
+      "name": "Blood Blight",
+      "icon": "blood-blight"
+     },
+     {
+      "name": "Blood Moon",
+      "icon": "blood-moon"
+     },
+     {
+      "name": "Children of Blood",
+      "icon": "children-of-blood"
+     },
+     {
+      "name": "Infected",
+      "icon": "infected"
+     },
+     {
+      "name": "Hunted",
+      "icon": "hunted"
+     },
+     {
+      "name": "Misinformation",
+      "icon": "misinformation"
+     },
+     {
+      "name": "Preyed Upon",
+      "icon": "preyed-upon"
+     },
+     {
+      "name": "Vermin",
+      "icon": "vermin"
+     },
+     {
+      "name": "Flying Terrors",
+      "icon": "flying-terrors",
+      "core": true
+     },
+     {
+      "name": "Dead Ends",
+      "icon": "dead-ends",
+      "core": true
+     }
+    ]
+   },
+   {
+    "kind": "note",
+    "text": "*This encounter set is found in the Arkham Horror: The Card Game core set."
+   },
+   {
+    "kind": "note",
+    "text": "If you are playing on Hard or Expert difficulty, DO NOT gather the Preyed Upon and Vermin encounter sets. Instead, gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Agents of Zburamoarte",
+      "icon": "agents-of-zburamoarte"
+     },
+     {
+      "name": "Mongrels",
+      "icon": "mongrels"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Additionally, if there are 3 or 4 investigators, gather all cards from the following encounter set:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Afflicted",
+      "icon": "afflicted"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Put each location into play, as follows:"
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy or Standard difficulty, put each Dawn location into play. Remove each Dusk location from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, put each Dusk location into play. Remove each Dawn location from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Water Street."
+   },
+   {
+    "kind": "step",
+    "text": "Spawn 1 Waterfront Civilian enemy at Main Street."
+   },
+   {
+    "kind": "sub",
+    "text": "If there are 3 or 4 investigators in the game, also spawn 1 Waterfront Civilian enemy at Garrison Street."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each copy of the Julia Stern enemy."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy difficulty, set Julia Stern (On the Run) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Standard difficulty, set Julia Stern (Stalking the Streets) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Julia Stern (Preying Upon Arkham) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Set the following cards aside, out of play: each remaining Waterfront Civilian enemy, each Night Feeder enemy (or each Spawn of Zburamoarte enemy if playing on Hard or Expert difficulty), each card in the Infected encounter set, the Detective Reynolds story asset, and the Fang of Zburamoarte story asset."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the top 2 cards of the encounter deck together with the set-aside Julia Stern enemy. Place 1 of these cards facedown, at random, beneath each Lair location."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ },
+ "new-horizons": {
+  "page": 12,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "New Horizons",
+      "icon": "new-horizons"
+     },
+     {
+      "name": "Afflicted",
+      "icon": "afflicted"
+     },
+     {
+      "name": "Blood Blight",
+      "icon": "blood-blight"
+     },
+     {
+      "name": "Hunted",
+      "icon": "hunted"
+     },
+     {
+      "name": "Bloodthirst",
+      "icon": "bloodthirst"
+     },
+     {
+      "name": "Infected",
+      "icon": "infected"
+     },
+     {
+      "name": "Flying Terrors",
+      "icon": "flying-terrors",
+      "core": true
+     },
+     {
+      "name": "Sanguine Secrets",
+      "icon": "sanguine-secrets"
+     },
+     {
+      "name": "Vermin",
+      "icon": "vermin"
+     }
+    ]
+   },
+   {
+    "kind": "note",
+    "text": "*This encounter set is found in the Arkham Horror: The Card Game core set."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each location in the New Horizons encounter set."
+   },
+   {
+    "kind": "sub",
+    "text": "Put each Day location into play. Remove each Night location from the game. Each investigator begins play at a Factory Floor location of their choice."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy or Standard difficulty, set Cavern Entrance (Shallow Tunnels), Descending Tunnel, and all 3 copies of Side Chamber (Shallow Tunnels) aside, out of play. Remove each remaining location from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Cavern Entrance (Darkest Depths), Descending Tunnel, and all 3 copies of Side Chamber (Darkest Depths) aside, out of play. Remove each remaining location from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Construct the agenda deck using agenda 1a—“Busy Day” and agenda 2a—“Digging Deeper (v. I).” Remove each other agenda from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Spawn 1 Factory Worker enemy at each Factory Floor location."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each copy of the Zburamoarte enemy."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy difficulty, set Zburamoarte (Lethargic Beast) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Standard difficulty, set Zburamoarte (Source of the Blight) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Zburamoarte (Progenitor of Monsters) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Set the following cards aside, out of play: the Javier Rivera enemy, each copy of the Blighted Worker enemy, each copy of the Echoing in Darkness treachery, the Infected and Flying Terrors encounter sets, and the Forged Permit and Sanguine Song story assets."
+   },
+   {
+    "kind": "step",
+    "text": "Remove the Night Watchman enemy from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ },
+ "new-horizons:v2": {
+  "page": 14,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Children of Blood",
+      "icon": "children-of-blood"
+     },
+     {
+      "name": "New Horizons",
+      "icon": "new-horizons"
+     },
+     {
+      "name": "Afflicted",
+      "icon": "afflicted"
+     },
+     {
+      "name": "Sanguine Secrets",
+      "icon": "sanguine-secrets"
+     },
+     {
+      "name": "Infected",
+      "icon": "infected"
+     },
+     {
+      "name": "Preyed Upon",
+      "icon": "preyed-upon"
+     },
+     {
+      "name": "Flying Terrors",
+      "icon": "flying-terrors",
+      "core": true
+     },
+     {
+      "name": "Reeking Decay",
+      "icon": "reeking-decay",
+      "core": true
+     },
+     {
+      "name": "Stalked",
+      "icon": "stalked"
+     }
+    ]
+   },
+   {
+    "kind": "note",
+    "text": "*This encounter set is found in the Arkham Horror: The Card Game core set."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each location in the New Horizons encounter set."
+   },
+   {
+    "kind": "sub",
+    "text": "Put each Night location into play. Remove each Day location from the game. Each investigator begins play at a Factory Floor location of their choice."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy or Standard difficulty, set Cavern Entrance (Shallow Tunnels), Descending Tunnel, and all 3 copies of Side Chamber (Shallow Tunnels) aside, out of play. Remove each remaining location from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Cavern Entrance (Darkest Depths), Descending Tunnel, and all 3 copies of Side Chamber (Darkest Depths) aside, out of play. Remove each remaining location from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Construct the agenda deck using agenda 1a—“Quiet Night” and agenda 2a—“Digging Deeper (v. II).” Remove each other agenda from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each copy of the Zburamoarte enemy."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy difficulty, set Zburamoarte (Lethargic Beast) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Standard difficulty, set Zburamoarte (Source of the Blight) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Zburamoarte (Progenitor of Monsters) aside, out of play. Remove each other copy of Zburamoarte from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Set the following cards aside, out of play: the Night Watchman enemy, each copy of the Blighted Worker enemy, each copy of the Echoing in Darkness treachery, the Infected and Flying Terrors encounter sets, and the Forged Permit and Sanguine Song story assets."
+   },
+   {
+    "kind": "step",
+    "text": "Remove the Javier Rivera enemy and each copy of Factory Worker from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ },
+ "blood-money": {
+  "page": 21,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Agents of Zburamoarte",
+      "icon": "agents-of-zburamoarte"
+     },
+     {
+      "name": "Blood Money",
+      "icon": "blood-money"
+     },
+     {
+      "name": "Blood Blight",
+      "icon": "blood-blight"
+     },
+     {
+      "name": "Children of Blood",
+      "icon": "children-of-blood"
+     },
+     {
+      "name": "Bloodthirst",
+      "icon": "bloodthirst"
+     },
+     {
+      "name": "Hunted",
+      "icon": "hunted"
+     },
+     {
+      "name": "Sanguine Secrets",
+      "icon": "sanguine-secrets"
+     },
+     {
+      "name": "Arcane Lock",
+      "icon": "arcane-lock",
+      "core": true
+     }
+    ]
+   },
+   {
+    "kind": "note",
+    "text": "*This encounter set is found in the Arkham Horror: The Card Game core set."
+   },
+   {
+    "kind": "note",
+    "text": "When gathering cards from the Sanguine Secrets encounter set, only gather the three copies of Sanguine Cultist and the Blood-Crazed Zealot enemies. Do not gather the Morbid Rituals treacheries."
+   },
+   {
+    "kind": "step",
+    "text": "Additionally, if there are 3 or 4 investigators, gather all cards from the following encounter set:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Afflicted",
+      "icon": "afflicted"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Put the Office, Study, Dining Hall, and Kitchen locations into play according to the diagram on page 24."
+   },
+   {
+    "kind": "sub",
+    "text": "Put Foyer into play, (Boring Party) side faceup."
+   },
+   {
+    "kind": "sub",
+    "text": "Set Master Bedroom aside, out of play."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy or Standard difficulty, also set the Balcony aside, out of play. Otherwise, remove it from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Foyer."
+   },
+   {
+    "kind": "step",
+    "text": "Spawn the Priscilla Thomas enemy at Dining Hall."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each Suspicious Guest enemy. If the number of investigators in the game is…"
+   },
+   {
+    "kind": "sub",
+    "text": "…exactly 1, spawn 1 Suspicious Guest at the Study. Remove 2 copies of that enemy from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "…exactly 2, spawn 1 Suspicious Guest at the Study and 1 at the Office. Remove 1 copy of that enemy from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "…exactly 3 or 4, spawn 1 Suspicious Guest at the Study, 1 at the Office, and 1 at the Dining Hall."
+   },
+   {
+    "kind": "step",
+    "text": "Check your campaign log."
+   },
+   {
+    "kind": "sub",
+    "text": "If the investigators defeated Zburamoarte is recorded, construct the agenda deck using agenda 2a—“Feeding Frenzy (v. II).” Remove the other copy of agenda 2a from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "Otherwise, construct the agenda deck using agenda 2a—“Feeding Frenzy (v. I).” Remove the other copy of agenda 2a from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Set aside each copy of the Child of Blood enemy, the Spawn of Zburamoarte enemy, and the Sanguine Rebirth treachery, the Chosen of Zburamoarte double-sided story asset, as well as each enemy from the Sanguine Secretsencounter set."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each copy of the Howard Wilkes enemy."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy difficulty, set Howard Wilkes (First Child of Zburamoarte) aside, out of play. Remove each other copy of Howard Wilkes from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Standard difficulty, set Howard Wilkes (Too Far Gone) aside, out of play. Remove each other copy of Howard Wilkes from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Howard Wilkes (Ultimate Predator) aside, out of play. Remove each other copy of Howard Wilkes from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Check your campaign log. If the investigators killed Julia Stern is recorded, remove each copy of the Julia Stern enemy from the game. Otherwise, gather each copy of the Julia Stern enemy."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Easy difficulty, set Julia Stern (First Victim of New Horizons) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Standard difficulty, set Julia Stern (Out for Blood) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If you are playing on Hard or Expert difficulty, set Julia Stern (Child of Vengeance) aside, out of play. Remove each other copy of Julia Stern from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Add 1 {g:token-cultist} token to the chaos bag for the remainder of the campaign."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ }
+}

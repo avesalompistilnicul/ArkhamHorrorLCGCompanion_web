@@ -73,6 +73,22 @@ refer to real notes. Add a test for anything new.
    It writes `public/audio/<id>/*.mp3` with Cioli's chosen voice (bm_fable, deeper, no echo; the
    recipe is in the script). About 1 minute of CPU per passage.
 
+## 3b. Scenario setup, step by step
+
+The setup guide shows the guide's own "Setup" section one step at a time, with the encounter-set icons.
+
+1. For each scenario, run
+   `python3 scripts/campaigns/extract_setup.py public/pdfs/<Guide>.pdf <setup pages> --step <step ids>`
+   and compare the printout with the page: Æ lines are steps, = lines sub-steps, `|` lines notes,
+   `[sets]` the encounter-set grid. Every set should have an icon (no "NO ICON").
+2. Add `--write <campaign id>` to write `src/data/setup/<id>.json` and the icons in
+   `public/img/sets/`. Import the JSON in `src/model/setup.ts` (`DATA`).
+3. A scenario with two setups (New Horizons: v. I by day, v. II after dark) gets one key per setup
+   (`new-horizons`, `new-horizons:v2`) and an entry in `SETUP_VARIANTS`.
+4. A new symbol inside setup text is written as `u<codepoint>.svg`: look at it and name it in
+   `GLYPH_NAMES` in the script (f263 = per investigator, f25c = cultist token).
+5. `npm test` checks that every scenario has its setup, icons and symbols.
+
 ## One-shot scenarios
 
 A standalone scenario pack (like Traces to Nowhere) is a `CampaignDef` with `oneShot: true` and

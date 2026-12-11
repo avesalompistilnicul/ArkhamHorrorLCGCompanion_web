@@ -58,7 +58,7 @@ function Hub({ c }: { c: Campaign }) {
   const intro = selected ? storyFor(def.id, selected.id, 'intro', c.notes) : [];
   const stepStory = selected ? [...storyFor(def.id, selected.id, 'campaign-start'), ...intro] : [];
   const setupInfo: SetupInfo = {
-    def: def.id, step: selected, difficulty: c.difficulty, bag: c.bag, campaignPlay: true,
+    def: def.id, step: selected, difficulty: c.difficulty, bag: c.bag, campaignPlay: true, notes: c.notes,
     campaignSetup: !c.history.some((h) => def.steps.find((s) => s.id === h.stepId)?.kind === 'scenario'),
     investigators: active.map((i) => ({ name: investigatorLabel(i), physical: i.physical, mental: i.mental })),
     lead: active[lead] ? investigatorLabel(active[lead]) : undefined,

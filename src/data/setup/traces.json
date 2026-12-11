@@ -1,0 +1,88 @@
+{
+ "traces-to-nowhere": {
+  "page": 8,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the Traces to Nowhere encounter set and the Dimensional Madness encounter set. These sets are indicated by the following symbols:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Traces to Nowhere",
+      "icon": "traces-to-nowhere"
+     },
+     {
+      "name": "Dimensional Madness",
+      "icon": "dimensional-madness"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Put the following locations into play: Steer’s Office, Merchant District, French Hill, South Church, and Historical Society."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Steer’s Office."
+   },
+   {
+    "kind": "step",
+    "text": "Spawn 1 of the Hired Enforcer enemies at Merchant District."
+   },
+   {
+    "kind": "step",
+    "text": "Find the Aziza Steer (Has a Bone to Pick) story asset and place her facedown beneath the scenario reference card. Aziza Steer has been abducted!"
+   },
+   {
+    "kind": "step",
+    "text": "Set the following cards aside, out of play:"
+   },
+   {
+    "kind": "sub",
+    "text": "The 6 Suspect story assets."
+   },
+   {
+    "kind": "sub",
+    "text": "The Crooked Cops enemy and all 3 Culprit enemies."
+   },
+   {
+    "kind": "sub",
+    "text": "Agenda 4a—“Into the Pit” and all 3 copies of act 4a."
+   },
+   {
+    "kind": "sub",
+    "text": "The Arkham Advertiser, Train Station, and Tick-Tock Club locations, as well as both copies of the Duterte Funeral Home location and both copies of the Meiger Estate location."
+   },
+   {
+    "kind": "sub",
+    "text": "The 4 Witness story assets (Adele Husserl, Josephine Husserl, Charles Tamm, and Gladys Washington)."
+   },
+   {
+    "kind": "sub",
+    "text": "The Dimensional Madness encounter set."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "Create the Leads deck by shuffling the 4 set-aside Witness story assets along with the top 2 cards of the encounter deck (top 3 cards instead if there are 3 or 4 investigators in the game)."
+   },
+   {
+    "kind": "sub",
+    "text": "The Leads deck is a special deck of scenario cards. When an investigator is instructed to draw a card from the Leads deck, they resolve it as if it were drawn from the encounter deck."
+   },
+   {
+    "kind": "sub",
+    "text": "Place the Leads deck next to the scenario reference card."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ }
+}

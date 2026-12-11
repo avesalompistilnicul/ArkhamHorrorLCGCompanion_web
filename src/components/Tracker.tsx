@@ -37,7 +37,7 @@ export function Tracker() {
   const intro = scenario?.step ? storyFor(scenario.def.id, scenario.step.id, 'intro', campaign?.notes) : [];
   const setupInfo: SetupInfo = {
     def: scenario?.def.id, step: scenario?.step, difficulty: ctx?.kind === 'standalone' ? ctx.difficulty : campaign?.difficulty,
-    bag: ctx?.kind === 'standalone' ? ctx.bag : campaign?.bag, campaignPlay: ctx?.kind === 'campaign', standalone: ctx?.kind === 'standalone',
+    notes: campaign?.notes, bag: ctx?.kind === 'standalone' ? ctx.bag : campaign?.bag, campaignPlay: ctx?.kind === 'campaign', standalone: ctx?.kind === 'standalone',
     investigators: state.investigators.map((i) => {
       const ci = campaign?.investigators.find((x) => (x.investigator || x.player) === i.name);
       return { name: i.name, physical: ci?.physical, mental: ci?.mental };

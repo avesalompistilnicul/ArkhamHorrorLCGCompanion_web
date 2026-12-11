@@ -1,0 +1,268 @@
+{
+ "spreading-flames": {
+  "page": 3,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Spreading Flames",
+      "icon": "spreading-flames"
+     },
+     {
+      "name": "Ashen Pilgrims",
+      "icon": "ashen-pilgrims"
+     },
+     {
+      "name": "Bystanders",
+      "icon": "bystanders"
+     },
+     {
+      "name": "Cosmic Evils",
+      "icon": "cosmic-evils"
+     },
+     {
+      "name": "Eldritch Lore",
+      "icon": "eldritch-lore"
+     },
+     {
+      "name": "Fire!",
+      "icon": "fire"
+     },
+     {
+      "name": "Miskatonic University",
+      "icon": "miskatonic-university"
+     },
+     {
+      "name": "Hallucinations",
+      "icon": "hallucinations"
+     },
+     {
+      "name": "Mad Science",
+      "icon": "mad-science"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Put the Your Friend’s Room location card into play. Set each other location aside, out of play."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Your Friend’s Room."
+   },
+   {
+    "kind": "step",
+    "text": "Set all 5 copies of the Fire! treachery aside, out of play, along with the Dr. Henry Armitage story asset and the Servant of Flame enemy."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ },
+ "smoke-and-mirrors": {
+  "page": 6,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Smoke and Mirrors",
+      "icon": "smoke-and-mirrors"
+     },
+     {
+      "name": "Arcane Lock",
+      "icon": "arcane-lock"
+     },
+     {
+      "name": "Arkham",
+      "icon": "arkham"
+     },
+     {
+      "name": "Bad Weather",
+      "icon": "bad-weather"
+     },
+     {
+      "name": "Dead Ends",
+      "icon": "dead-ends"
+     },
+     {
+      "name": "Flying Terrors",
+      "icon": "flying-terrors"
+     },
+     {
+      "name": "Gangs of Arkham",
+      "icon": "gangs-of-arkham"
+     },
+     {
+      "name": "People of Arkham",
+      "icon": "people-of-arkham"
+     },
+     {
+      "name": "Whippoorwills",
+      "icon": "whippoorwills"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Choose one of the two Downtown locations and one of the two Uptown locations at random and put them into play (see next page for suggested placement). Remove the other versions of Downtown and Uptown from the game."
+   },
+   {
+    "kind": "step",
+    "text": "Put the Northside, Easttown, Merchant District, Waterfront District, Southside, and French Hill locations into play."
+   },
+   {
+    "kind": "step",
+    "text": "Gather each card in the People of Arkham encounter set. Choose one of them at random and set it aside, out of play, without looking at it. Shuffle each remaining card from that set along with the Servant of Flame enemy and deal 1 card facedown beneath Northside, Downtown, Southside, French Hill, Uptown, and Waterfront District."
+   },
+   {
+    "kind": "step",
+    "text": "Check your campaign log."
+   },
+   {
+    "kind": "sub",
+    "text": "If Miskatonic University burned, put Miskatonic University (In Flames) into play and remove the other copy of Miskatonic University from the game."
+   },
+   {
+    "kind": "sub",
+    "text": "If the investigators saved Miskatonic University, put Miskatonic University (Quiet Campus) into play and remove the other copy of Miskatonic University from the game. Place 1 doom on the agenda."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Miskatonic University."
+   },
+   {
+    "kind": "step",
+    "text": "Place 1 doom on the agenda for each investigator in the game."
+   },
+   {
+    "kind": "step",
+    "text": "If an investigator is the bearer of the Dr. Henry Armitage story asset, search their deck for him and put him into play under his bearer’s control. He does not take up an ally slot during this scenario."
+   },
+   {
+    "kind": "step",
+    "text": "Set each copy of the Mark of Elokoss weakness aside, out of play."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ },
+ "queen-of-ash": {
+  "page": 12,
+  "blocks": [
+   {
+    "kind": "step",
+    "text": "Gather all cards from the following encounter sets:"
+   },
+   {
+    "kind": "sets",
+    "sets": [
+     {
+      "name": "Ashen Pilgrims",
+      "icon": "ashen-pilgrims"
+     },
+     {
+      "name": "Queen of Ash",
+      "icon": "queen-of-ash"
+     },
+     {
+      "name": "Cosmic Evils",
+      "icon": "cosmic-evils"
+     },
+     {
+      "name": "Cultists",
+      "icon": "cultists"
+     },
+     {
+      "name": "Fire!",
+      "icon": "fire"
+     },
+     {
+      "name": "Hallucinations",
+      "icon": "hallucinations"
+     },
+     {
+      "name": "Reeking Decay",
+      "icon": "reeking-decay"
+     },
+     {
+      "name": "Sewers",
+      "icon": "sewers"
+     },
+     {
+      "name": "Torment",
+      "icon": "torment"
+     }
+    ]
+   },
+   {
+    "kind": "step",
+    "text": "Put Underground Cistern into play. (See the diagram below for suggested location placement.)"
+   },
+   {
+    "kind": "sub",
+    "text": "Shuffle each location in the Sewers encounter set so you do not know which is which and put each of them into play, unrevealed."
+   },
+   {
+    "kind": "sub",
+    "text": "Set Sluice Control aside, out of play."
+   },
+   {
+    "kind": "sub",
+    "text": "Each investigator begins play at Sewer Culvert."
+   },
+   {
+    "kind": "step",
+    "text": "Check the campaign log."
+   },
+   {
+    "kind": "sub",
+    "text": "If the investigators scoured Arkham for answers, you have a general sense of where the ritual is to take place. Each investigator begins the game with 1 clue (from the token pool)."
+   },
+   {
+    "kind": "sub",
+    "text": "If the investigators stirred up trouble, the Brethren of Ash have gotten wind of your violent tactics. Find each Cultist enemy in the Ashen Pilgrims and Cultists encounter sets, shuffle them together and put 1 {g:per-investigator} enemies from that set into play, each at a different Sewer Tunnels location."
+   },
+   {
+    "kind": "sub",
+    "text": "If the investigators killed the Servant of Flame, remove the Servant of Flame enemy from the game. Otherwise, set it aside, out of play."
+   },
+   {
+    "kind": "step",
+    "text": "If there are 3 or 4 players in the game, place 1 doom on the agenda."
+   },
+   {
+    "kind": "step",
+    "text": "Gather the Fire! encounter set and set each copy of Fire! aside, out of play, along with both copies of the Collector reward asset and the Elokoss, Queen’s Knight, and Herald of Flame enemies."
+   },
+   {
+    "kind": "step",
+    "text": "Shuffle the remaining encounter cards to create the encounter deck."
+   },
+   {
+    "kind": "step",
+    "text": "You are now ready to begin."
+   }
+  ]
+ }
+}
