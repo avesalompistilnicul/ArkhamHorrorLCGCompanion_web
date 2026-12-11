@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, ChevronDown, ChevronRight, ChevronUp, Search, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { BookOpen, ChevronRight, Search, Sparkles } from 'lucide-react';
 import { GLOSSARY, type GlossaryEntry, summariesForHeading, summariesWithoutOfficialEntry } from '../model/glossary';
 import { entryText, isKeyword, type OfficialEntry } from '../model/officialGlossary';
 import { Rich, Sheet, useUI } from '../ui';
 
 type Filter = 'All' | 'Keywords' | 'Terms';
-/** Entries longer than this many paragraphs start collapsed. */
-const PREVIEW = 4;
 
 const has = (hay: string, q: string) => hay.toLowerCase().includes(q.toLowerCase());
 function sortKey(h: string) {
@@ -50,7 +48,7 @@ export function Glossary({ onClose }: { onClose: () => void }) {
         <input className="search" type="search" placeholder="Search the Grimoire glossary" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search the glossary" />
       </div>
       <div className="scroll flex1">
-        <div className="stack gap12" style={{ padding: 16 }}>
+        <div className="stack gap8" style={{ padding: 16 }}>
           <div className="row gap8">
             {(['All', 'Keywords', 'Terms'] as Filter[]).map((f) => (
               <button key={f} className={'chip' + (filter === f ? ' on' : '')} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
@@ -73,7 +71,7 @@ export function Glossary({ onClose }: { onClose: () => void }) {
               {filtered.length === 0 && extra.length === 0 && (
                 <div className="soft" style={{ textAlign: 'center', paddingTop: 30, fontSize: 15 }}>No entries match “{query}”.</div>
               )}
-              {filtered.map((e) => <EntryCard key={e.heading} entry={e} searching={query !== ''} />)}
+              {filtered.map((e) => <EntryCard key={e.heading} entry={e} />)}
               {extra.map((g) => <SummaryCard key={g.term} entry={g} official />)}
             </>
           )}
@@ -83,25 +81,27 @@ export function Glossary({ onClose }: { onClose: () => void }) {
   );
 }
 
-function EntryCard({ entry, searching }: { entry: OfficialEntry; searching: boolean }) {
-  const ui = useUI();
+/** One row of the list: the heading, and the entry's text once tapped. */
+function Row({ title, tag, children }: { title: ReactNode; tag?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const expanded = open || searching;
-  const shown = expanded ? entry.paragraphs : entry.paragraphs.slice(0, PREVIEW);
+  return (
+    <article className={'g-row' + (open ? ' open' : '')}>
+      <button className="g-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="entry-heading flex1">{title}</span>
+        {tag && <span className="t-caption" style={{ fontSize: 9, letterSpacing: 1, color: 'var(--gold)' }}>{tag}</span>}
+        <ChevronRight size={18} className="g-chev" />
+      </button>
+      {open && <div className="g-body stack gap8">{children}</div>}
+    </article>
+  );
+}
+
+function EntryCard({ entry }: { entry: OfficialEntry }) {
+  const ui = useUI();
   const summaries = summariesForHeading(entry.heading);
   return (
-    <article className="framed soft-frame stack gap8">
-      <div className="row" style={{ alignItems: 'baseline' }}>
-        <h3 className="entry-heading" style={{ margin: 0 }}>{entry.heading}</h3>
-        <span className="spacer" />
-        {isKeyword(entry) && <span className="t-caption" style={{ fontSize: 9, letterSpacing: 1, color: 'var(--gold)' }}>KEYWORD</span>}
-      </div>
-      {shown.map((p, i) => <p className="entry-p" key={i}>{p}</p>)}
-      {entry.paragraphs.length > PREVIEW && !searching && (
-        <button className="link-btn" onClick={() => setOpen((o) => !o)}>
-          {expanded ? <><ChevronUp size={14} /> Show less</> : <><ChevronDown size={14} /> Show full text ({entry.paragraphs.length - PREVIEW} more)</>}
-        </button>
-      )}
+    <Row title={entry.heading} tag={isKeyword(entry) ? 'KEYWORD' : undefined}>
+      {entry.paragraphs.map((p, i) => <p className="entry-p" key={i}>{p}</p>)}
       {summaries.length > 0 && (
         <details className="disclosure">
           <summary className="t-caption" style={{ color: 'var(--frame)' }}><Sparkles size={13} /> Quick summary <ChevronRight size={14} className="chev" /></summary>
@@ -113,7 +113,7 @@ function EntryCard({ entry, searching }: { entry: OfficialEntry; searching: bool
       <button className="link-btn frame" onClick={() => ui.openRules({ document: 'grimoire', page: entry.page })}>
         <BookOpen size={14} /> Open in the Grimoire, p. {entry.page}
       </button>
-    </article>
+    </Row>
   );
 }
 
@@ -121,13 +121,12 @@ function EntryCard({ entry, searching }: { entry: OfficialEntry; searching: bool
 function SummaryCard({ entry, official }: { entry: GlossaryEntry; official: boolean }) {
   const ui = useUI();
   return (
-    <article className="framed soft-frame stack gap6" style={{ borderColor: 'rgba(30,58,48,0.5)' }}>
-      <h3 className="entry-heading" style={{ margin: 0 }}><Rich text={entry.term} /></h3>
+    <Row title={<Rich text={entry.term} />}>
       <p className="entry-p"><Rich text={entry.text} /></p>
       <div className="t-caption soft" style={{ fontSize: 11 }}>{official ? 'Summary · not a separate entry in the Grimoire glossary' : 'Summary'}</div>
       {entry.page != null && (
         <button className="link-btn frame" onClick={() => ui.openRules({ document: 'grimoire', page: entry.page! })}><BookOpen size={14} /> Grimoire p. {entry.page}</button>
       )}
-    </article>
+    </Row>
   );
 }
