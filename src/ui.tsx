@@ -8,9 +8,8 @@ import type { RulesTarget } from './model/rules';
 export interface UI {
   openRules: (t?: RulesTarget) => void;
   openGlossary: () => void;
-  openCards: () => void;
 }
-export const UIContext = createContext<UI>({ openRules: () => {}, openGlossary: () => {}, openCards: () => {} });
+export const UIContext = createContext<UI>({ openRules: () => {}, openGlossary: () => {} });
 export const useUI = () => useContext(UIContext);
 
 /** Set on the landscape tablet's current-step column, which has room for larger controls. */
