@@ -31,6 +31,11 @@ export default defineConfig({
           urlPattern: /\/pdfs\/.*\.pdf$/,
           handler: 'CacheFirst',
           options: { cacheName: 'rules-pdfs', rangeRequests: true, cacheableResponse: { statuses: [0, 200] } },
+        }, {
+          // Narration: cached the first time each passage is played.
+          urlPattern: /\/audio\/.*\.mp3$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'narration', rangeRequests: true, cacheableResponse: { statuses: [0, 200] } },
         }],
       },
     }),

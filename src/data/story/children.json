@@ -1,0 +1,523 @@
+{
+ "campaign": "children",
+ "passages": [
+  {
+   "id": "prologue",
+   "step": "prologue",
+   "kind": "campaign-start",
+   "title": "Prologue",
+   "page": 6,
+   "paragraphs": [
+    "The cold autumn wind blows through the streets of the city of Arkham, the cobblestones wet from the rainstorm earlier that day. The sky has since cleared, and overhead a field of stars is watched by a full moon. It is under the yellow glow of the streetlights that you have made your way to Arkham’s Waterfront District, formerly known as Rivertown before the Miskatonic burst its banks some months ago.",
+    "Grim paranoia has gripped the Waterfront District. In the wake of a series of murders and disappearances, the working-class residents in the area are afraid to go out at night. They go to work at the river docks, the train yards, or the New Horizons meat packing facility, then rush home before darkness overtakes the city. Pedestrians look over their shoulders and hurry past dark alleys. Something is hunting the people of the district.",
+    "With Detective Reynolds of the Arkham PD, you have been working to get to the bottom of what’s going on, and there have been precious few leads.",
+    "That is, until tonight.",
+    "You’ve been called to the Waterfront District by a concerned citizen. Christopher Stern has invited you to his home on Water Street with the promise of more information in exchange for help in a personal matter. Mr. Stern’s promise of information and request for assistance end up being one and the same. With painful effort he recounts how his wife, Julia, is an employee at the New Horizons facility. She had been taking longer and longer shifts, such that she began leaving for work before the sun came up and returning home after it had gone down. Over time she grew cold and distant, eventually sleeping in a separate room and—in Christopher’s words—hiding herself from him.",
+    "He found her in the alleyway behind their home three days ago. In the light of the waxing moon, he saw the woman who used to be his wife crouched over the corpse of their neighbor. She was feeding on the body, greedily drinking the man’s blood. When he called her name, she fled into the shadows. Christopher followed her, but quickly lost track. She moved with such inhuman swiftness that all sign of her was lost to the night. What’s worse, when he returned to the alleyway, the neighbor’s body was nowhere to be found.",
+    "Mr. Stern spent the next couple of days searching feverishly for any sign of his wife. Despite what he witnessed, he seemed to resist the notion that she has changed into some kind of monster. Now, however, with more and more stories circulating the district each night, he knew something had to be done."
+   ],
+   "audio": "audio/children/prologue.mp3"
+  },
+  {
+   "id": "river-of-blood-intro",
+   "step": "river-of-blood",
+   "kind": "intro",
+   "title": "River of Blood",
+   "page": 7,
+   "paragraphs": [
+    "“Whatever you have to do to stop her, to stop that thing,” Christopher says to you as you prepare to set out in search of Julia. “Just do it.”",
+    "You spend the night searching frantically through the Waterfront District, but are unable to locate anything conclusive. You retire for a restless night, and hope to have better luck in the morning."
+   ],
+   "audio": "audio/children/river-of-blood-intro.mp3"
+  },
+  {
+   "id": "new-horizons-intro",
+   "step": "new-horizons",
+   "kind": "intro",
+   "title": "New Horizons",
+   "page": 12,
+   "paragraphs": [
+    "With Detective Reynolds at your side, you head to the New Horizons facility in the Waterfront District. “Well, the way I see it we’ve got two options,” Reynolds says. “We can go in now and conduct our search. I’ve got the warrant, and it’ll be more official, but there’s also people who are working. People complicate things. Or…” He produces a set of lockpicks. “We wait until after dark.”"
+   ],
+   "audio": "audio/children/new-horizons-intro.mp3"
+  },
+  {
+   "id": "blood-money-intro",
+   "step": "blood-money",
+   "kind": "intro",
+   "title": "Blood Money",
+   "page": 21,
+   "paragraphs": [
+    "Howard Wilkes’s party is at his fancy new penthouse at the top of one of the rebuilt buildings in Northside, overlooking the dark and industrious district of Arkham. You ride the elevator up to the fourth floor, and follow the short, clean hallway to the door of the penthouse. Rapping on the door, you’re greeted by a tall man in a tuxedo who checks your name and allows you entrance. It would seem Charlie is as good as his word.",
+    "Detective Reynolds, also dressed in formalwear, makes his way over to you as soon as you step into the foyer. “Good, you’re here,” he says. “Problem is that Wilkes isn’t around, and nobody has seen him. I suggest we deal with Miss Thomas. Get her to rethink her business decision. Then we can chat up the rest of the party and see what else we can learn.” He glances around nervously at the other guests nearby, all of whom are looking at him and at you with suspicion. “And let’s be quick about it.”"
+   ],
+   "audio": "audio/children/blood-money-intro.mp3"
+  },
+  {
+   "id": "river-of-blood-no-resolution",
+   "step": "river-of-blood",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached (each investigator was defeated)",
+   "page": 10,
+   "paragraphs": [
+    "It doesn’t take long before it becomes clear that there are more creatures stalking the night than simply the monster that was Julia Stern. Their unending hunt proved too much for you. The last thing you remember is the creatures looming over you before you mercifully lost consciousness. You awaken to the burning yellow light of dawn. Collecting yourself, you meet up with Detective Reynolds once more."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators failed to stop Julia Stern.",
+    "Add 1  token to the chaos bag for the remainder of the campaign.",
+    "Each investigator becomes the bearer of a set-aside The Blood Blight weakness.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display. Each investigator also earns 3 bonus experience as they learn from their mistakes.",
+    "Skip to Resolution 4."
+   ],
+   "audio": "audio/children/river-of-blood-no-resolution.mp3"
+  },
+  {
+   "id": "river-of-blood-resolution-1",
+   "step": "river-of-blood",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 10,
+   "paragraphs": [
+    "After a grueling conflict, you finally subdue your quarry. Rather than take her life, you knock Julia unconscious and prepare to regroup with Detective Reynolds, holding out hope that there may be some way to save her. When you return to collect her, however, you discover that she has disappeared into the shadows once more. You hope you made the right choice. For now, however, the only path forward for you is to reconnect with Detective Reynolds and get to the bottom of what caused all of this bloodshed in the first place."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators spared Julia Stern.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • The investigators may decide to spend 2  total experience, as a group, to remove 1  token from the chaos bag.",
+    "Skip to Resolution 4."
+   ],
+   "audio": "audio/children/river-of-blood-resolution-1.mp3"
+  },
+  {
+   "id": "river-of-blood-resolution-2",
+   "step": "river-of-blood",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 10,
+   "paragraphs": [
+    "At long last, your hunt comes to an end. Ending Julia’s life, and the lives of her victims, is a regrettable course of action, but it had to be done to make the Waterfront District safe again. After three bloody nights on the banks of the Miskatonic River, you’re hoping that you can reconnect with Detective Reynolds and get to the bottom of what caused all of this in the first place."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators killed Julia Stern.",
+    "Remove 1  token from the chaos bag for the remainder of the campaign.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.",
+    "Skip to Resolution 4."
+   ],
+   "audio": "audio/children/river-of-blood-resolution-2.mp3"
+  },
+  {
+   "id": "river-of-blood-resolution-3",
+   "step": "river-of-blood",
+   "kind": "resolution",
+   "title": "Resolution 3",
+   "head": "Resolution 3",
+   "page": 11,
+   "paragraphs": [
+    "The hunt through the night is long and arduous, but Julia proves too crafty and too swift for your efforts. By the morning of the third day of your search, you worry that you’ll have to wait until she strikes again. For now, however, the only path forward for you is to reconnect with Detective Reynolds and get to the bottom of what caused all of this bloodshed in the first place."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators failed to stop Julia Stern.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 2 bonus experience as they are better prepared for what is to come.",
+    "Proceed to Resolution 4."
+   ],
+   "audio": "audio/children/river-of-blood-resolution-3.mp3"
+  },
+  {
+   "id": "river-of-blood-resolution-4",
+   "step": "river-of-blood",
+   "kind": "resolution",
+   "title": "Resolution 4",
+   "head": "Resolution 4",
+   "page": 11,
+   "paragraphs": [
+    "Back at Detective Reynolds’ office, you explain what you’ve learned. He tells you that his leads also pointed towards the New Horizons meat packing facility, and a suspicious group that had been seen around the building, dressed in robes instead of the more standard aprons and coveralls of the workers. “The same place where Julia worked,” Reynolds says. “Seems like that place is worth a visit.”"
+   ],
+   "instructions": [
+    "Detective Reynolds joins the investigation! Choose an investigator to become the bearer of the set-aside Detective Reynolds story asset.",
+    "If “the investigators found a sacrificial dagger,” choose an investigator to become the bearer of the set-aside Fang of Zburamoarte story asset.",
+    "Each investigator who ended the scenario with 3  tokens sealed on their investigator becomes the bearer of a set-aside The Blood Blight weakness if they are not already a bearer of it.",
+    "Release each sealed  token and return them to the chaos bag.",
+    "Proceed to Scenario II: New Horizons (page 12)."
+   ],
+   "audio": "audio/children/river-of-blood-resolution-4.mp3"
+  },
+  {
+   "id": "new-horizons-no-resolution",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached (each investigator was defeated)",
+   "page": 16,
+   "paragraphs": [
+    "“Things got pretty rough in there.” You awaken to the voice of Detective Reynolds. Blinking in the light of the morning, you sit up, waves of pain shooting through your stiff joints. Reynolds puts a hand on your shoulder. “Let’s not push it,” he says. “Besides, I’ve been watching the back of the factory, to see whether anyone—or any thing —is going to follow us out.”"
+   ],
+   "instructions": [
+    "Add 1  token to the chaos bag for the remainder of the campaign.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.",
+    "Skip to Resolution 5."
+   ],
+   "audio": "audio/children/new-horizons-no-resolution.mp3"
+  },
+  {
+   "id": "new-horizons-resolution-1",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 16,
+   "paragraphs": [
+    "At long last you emerge from the meat packing facility, feeling no better than the cattle flanks that hung from hooks within. You hope that what you were able to accomplish will prove to be useful enough, even if you didn’t get to the bottom of what the cult was doing in the warehouse. At the very least, you have a name to go off of—Howard Wilkes, the owner of New Horizons, and the leader of the cult that was dwelling in its depths."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators did not complete their search.",
+    "In your campaign log, record the investigators left Zburamoarte alive.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • The investigators may decide to spend 2  total experience, as a group, to remove 1  token from the chaos bag.",
+    "Skip to Resolution 5."
+   ],
+   "audio": "audio/children/new-horizons-resolution-1.mp3"
+  },
+  {
+   "id": "new-horizons-resolution-2",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 16,
+   "paragraphs": [
+    "You have gotten to the bottom of the cult’s activities in the warehouse, and while you chose to leave whatever monsters lurked in the depths of the tunnels alive, you can only hope that your efforts will prove enough to put all of this to rest. At the very least, you have a name to go off of—Howard Wilkes, the owner of New Horizons, and the leader of the cult that was dwelling in its depths."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators completed their search.",
+    "In your campaign log, record the investigators left Zburamoarte alive.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • The investigators may decide to spend 2  total experience, as a group, to remove 1  token from the chaos bag.",
+    "Skip to Resolution 5."
+   ],
+   "audio": "audio/children/new-horizons-resolution-2.mp3"
+  },
+  {
+   "id": "new-horizons-resolution-3",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "Resolution 3",
+   "head": "Resolution 3",
+   "page": 17,
+   "paragraphs": [
+    "After a grueling fight against the truly massive foe, you finally put the abomination down. This beast, this Zburamoarte, was the source of the infected blood used in the cult’s rituals, spreading the blood blight throughout all of Arkham via the tainted meat. With the source of the blood blight defeated, you hope that no others can fall to the same fate as Julia Stern and others within the New Horizons factory. The case isn’t over, however, as you learned that a man named Howard Wilkes, the owner of New Horizons, was also leading of the cult of Zburamoarte. It’s time to make him answer for his crimes."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators completed their search.",
+    "In your campaign log, record the investigators defeated Zburamoarte.",
+    "Remove 1  token from the chaos bag.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.",
+    "Skip to Resolution 5."
+   ],
+   "audio": "audio/children/new-horizons-resolution-3.mp3"
+  },
+  {
+   "id": "new-horizons-resolution-4",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "Resolution 4",
+   "head": "Resolution 4",
+   "page": 17,
+   "paragraphs": [
+    "You are quickly overwhelmed by the cult, dragging you down into the caves while repeating the name “Zburamoarte, Zburamoarte, Zburamoarte…” Mercifully, you black out during the course of the cult’s rituals, and when you come to again, you are alone on the floor of the factory, the first light of morning peeking through the windows. You pick yourself up, stretch your aching joints, and make a swift exit."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators were left to the cult’s mercy.",
+    "Add 2  tokens to the chaos bag for the remainder of the campaign.",
+    "Each investigator who does not have The Blood Blight weakness becomes the bearer of a set-aside The Blood Blight weakness.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.",
+    "Proceed to Resolution 5."
+   ],
+   "audio": "audio/children/new-horizons-resolution-4.mp3"
+  },
+  {
+   "id": "new-horizons-resolution-5",
+   "step": "new-horizons",
+   "kind": "resolution",
+   "title": "Resolution 5",
+   "head": "Resolution 5",
+   "page": 17,
+   "paragraphs": [
+    "You regroup with Detective Reynolds, ready to investigate this Howard Wilkes, and make him answer for what’s been happening at his facility."
+   ],
+   "instructions": [
+    "If “the investigators found a sheet of arcane symbols,” any investigator may become the bearer of the set-aside Sanguine Song story asset.",
+    "If “the investigators found forged permits,” any investigator may become the bearer of the set-aside Forged Permit story asset.",
+    "Each investigator who ended the scenario with 2  tokens sealed on their investigator becomes the bearer of a set-aside The Blood Blight weakness if they are not already a bearer of it.",
+    "Release each sealed  token and return them to the chaos bag.",
+    "Proceed to Interlude: Friends in Low Places (page 18)."
+   ],
+   "audio": "audio/children/new-horizons-resolution-5.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-1",
+   "step": "friends-in-low-places",
+   "kind": "intro",
+   "title": "Interlude: Friends in Low Places",
+   "head": "Friends in Low Places 1",
+   "page": 18,
+   "paragraphs": [
+    "You and Detective Reynolds meet up at Velma’s Diner in the early morning to discuss what’s next. With the police department alerted to the situation at the meat packing facility, the detective has his eyes set on the person responsible. “We managed to get a name from those damned yahoos,” Reynolds says in low tones over his steaming mug of coffee. “Wilkes. Howard Wilkes. I looked into him some, and he’s a powerful guy. Lots of money. Lots of friends. Just built himself a brand new apartment in Northside. Calls it his penthouse. Apparently it’s some French design.” Reynolds shrugs. “Anyway, while the people at his factory have been either becoming cultists or becoming monsters, he’s been a bit of a recluse. Hasn’t left his place for weeks, and doesn’t let anyone in. At least, until tonight.” Reynolds tells you how Mr. Wilkes is apparently throwing a party at his penthouse, an opportunity to throw his money around and impress some other businesspeople from outside of Arkham. “He wants to expand his distribution area, get that dirty meat of his to places outside of town. We can’t let that happen. We’ll need to get into that party. And I know just the guy to get us there.” As if on cue, the bell above the diner door rings. You follow Detective Reynolds’s gaze to see a familiar face enter. A disheveled man with a round face and a bald head, wearing a fraying gray suit and green tie. Charlie Kane nods with familiarity to the waitress as he makes his way to your booth, sliding in beside Reynolds. “Glad you could make it, mayor,” the detective says. Charlie scowls at the remark. “This will need to be quick,” he says, looking over his shoulder. “Worried they’re still after you?” Reynolds asks. Charlie turns a serious look on the detective. “They always are.” Together you go over the plan: Kane will get your names on the guest list for the party. You’ll arrive, where you and the detective will attempt to detain Wilkes. When Reynolds suggests having police backup on standby, Charlie shakes his head. “Wilkes will know what you’re planning,” the former mayor says. “If he gets wind the fuzz are waiting for him, there’s no telling what he’ll do.” Charlie glances out the windows of the diner, scanning the dark street outside as he speaks. “There’s one person in particular you should keep an eye out for: Priscilla Thomas. She’s a savvy businesswoman from Boston looking to make a distribution deal with Wilkes to get his product shipped throughout the state. It would be best to try and convince her this is a bad idea, however you need to. But, according to my contacts, Miss Thomas isn’t part of Wilkes’s organization, so… well, try using words, not fists.” If there are exactly 12  tokens in the chaos bag, skip to Friends in Low Places 4. Otherwise, the lead investigator must decide (choose one):"
+   ],
+   "instructions": [
+    "“Thanks for the help, Charlie. If you decide to run again, I’ll be sure to vote for you this time.” Proceed to Friends in Low Places 2.",
+    "“Why don’t you come with us, Charlie? Let whoever’s after you know you’re not afraid of them.” Skip to Friends in Low Places 3."
+   ],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-1.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-2",
+   "step": "friends-in-low-places",
+   "kind": "resolution",
+   "title": "Friends in Low Places 2",
+   "head": "Friends in Low Places 2",
+   "page": 19,
+   "paragraphs": [
+    "Charlie snorts derisively. “I don’t think I’ll be running again. Not in a campaign, at least,” he says, and then fixes his steely glare solidly on you. “You must not fail at this. If Wilkes is allowed to continue, and if he secures that deal with Priscilla, then it won’t be long before all of Massachusetts is overrun with those… things.”"
+   ],
+   "instructions": [
+    "Each investigator earns 2 bonus experience."
+   ],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-2.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-3",
+   "step": "friends-in-low-places",
+   "kind": "resolution",
+   "title": "Friends in Low Places 3",
+   "head": "Friends in Low Places 3",
+   "page": 19,
+   "paragraphs": [
+    "Charlie narrows his eyes at you as he considers your request. You can tell that he is mulling over all that has happened so far in your efforts to help the people of the Waterfront District… If all of the following circumstances are true, skip to Friends in Low Places 5. Otherwise, skip to Friends in Low Places 6."
+   ],
+   "instructions": [
+    "The investigators spared Julia Stern or the investigators killed Julia Stern is recorded in your campaign log.",
+    "The investigators completed their search is recorded in your campaign log.",
+    "No investigator has The Blood Blight weakness in their deck."
+   ],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-3.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-4",
+   "step": "friends-in-low-places",
+   "kind": "resolution",
+   "title": "Friends in Low Places 4",
+   "head": "Friends in Low Places 4",
+   "page": 19,
+   "paragraphs": [
+    "Charlie stands from his spot in the booth, reaching to shake hands with Detective Reynolds, and then with you. As you grip his hand there’s a pause. You can hear the quickening of his heartbeat as you hold his hand in a firm grip. You can feel his pulse through the handshake, and you can smell the fear growing in him. After a moment he rips his hand away with a sudden jerk, and rushes to the exit without another word."
+   ],
+   "instructions": [
+    "Each investigator suffers 1 mental trauma. Skip to Scenario III: Blood Money. Skip to Scenario III: Blood Money."
+   ],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-4.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-5",
+   "step": "friends-in-low-places",
+   "kind": "resolution",
+   "title": "Friends in Low Places 5",
+   "head": "Friends in Low Places 5",
+   "page": 20,
+   "paragraphs": [
+    "Charlie sighs. “You’ve done a lot to help the people of the Waterfront,” he says. “These are civilians who are under the thumb of people like Wilkes, and you’ve gone to great lengths to see that justice is served. Alright. I’ll join you at the party.”"
+   ],
+   "instructions": [
+    "Any one investigator may become the bearer of the Charlie Kane story asset. This asset can be found in the Friends in Low Places encounter set, which is indicated with the following encounter set symbol:"
+   ],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-5.mp3"
+  },
+  {
+   "id": "friends-in-low-places-friends-in-low-places-6",
+   "step": "friends-in-low-places",
+   "kind": "resolution",
+   "title": "Friends in Low Places 6",
+   "head": "Friends in Low Places 6",
+   "page": 20,
+   "paragraphs": [
+    "Charlie sighs. “You’ve done a lot to help the people of the Waterfront,” he says. “But it’s not enough, and you’re not done. And what’s worse, you’ve drawn a lot of attention. Attention I can’t afford. I’m sorry but I’ve already done too much. You’re on your own.” Skip to Scenario III: Blood Money. Proceed to Scenario III: Blood Money."
+   ],
+   "instructions": [],
+   "audio": "audio/children/friends-in-low-places-friends-in-low-places-6.mp3"
+  },
+  {
+   "id": "blood-money-before-any-resolution",
+   "step": "blood-money",
+   "kind": "resolution",
+   "title": "Before any resolution",
+   "head": "Before reading any other resolution, if at least 1 investigator was defeated",
+   "page": 29,
+   "paragraphs": [
+    "The defeated investigators read Investigator Defeat first."
+   ],
+   "instructions": [],
+   "audio": "audio/children/blood-money-before-any-resolution.mp3"
+  },
+  {
+   "id": "blood-money-investigator-defeat",
+   "step": "blood-money",
+   "kind": "resolution",
+   "title": "Investigator Defeat",
+   "head": "Investigator Defeat",
+   "page": 29,
+   "paragraphs": [
+    "You struggle against the monsters, but their numbers and ferocity overwhelm you, feeding on your flesh as you’re forced to the floor. Your entire world is a blood-soaked tempest of blinding pain before you finally give in to the darkness of death."
+   ],
+   "instructions": [
+    "Each defeated investigator is killed.",
+    "If another resolution was reached, the remaining investigators proceed to that resolution. Otherwise, in your Campaign Log, record the investigators failed to stop the children of blood. The investigators lose the campaign!"
+   ],
+   "audio": "audio/children/blood-money-investigator-defeat.mp3"
+  },
+  {
+   "id": "blood-money-no-resolution",
+   "step": "blood-money",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached because each surviving investigator resigned during act 1a or act 2a",
+   "page": 29,
+   "paragraphs": [
+    "Unable to bear the chaos of the party, you flee into the streets. You only hope that the problems of the New Horizons meat and the blighted blood will solve themselves."
+   ],
+   "instructions": [
+    "In your Campaign Log, record the investigators failed to stop the children of blood.",
+    "Each investigator suffers 1 physical trauma and 1 mental trauma, as they never fully recover from what they witnessed in their investigation.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.",
+    "Each investigator who does not have The Blood Blight weakness and who ended the scenario with 2 or more  tokens sealed on their investigator becomes the bearer of a set-aside The Blood Blight weakness.",
+    "The investigators lose the campaign!"
+   ],
+   "audio": "audio/children/blood-money-no-resolution.mp3"
+  },
+  {
+   "id": "blood-money-resolution-1",
+   "step": "blood-money",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 30,
+   "paragraphs": [
+    "You walk out of the penthouse, leaving the defeated Howard Wilkes and the shattered remains of his cult behind. Arkham’s finest arrive as you head out into the street, and you let Detective Reynolds handle their questions. You head back out into Arkham as the first rays of the morning sun peek out over the Miskatonic River."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators stopped the children of blood.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 1 bonus experience for each Civilian enemy beneath the scenario reference card when the scenario ended.",
+    "Each investigator who does not have The Blood Blight weakness and who ended the scenario with 2 or more  tokens sealed on their investigator becomes the bearer of a set-aside The Blood Blight weakness.\n  • If at least 1 investigator has The Blood Blight weakness in their deck, the investigators have earned the Chosen of Zburamoarte campaign reward card. Add this card to the player card pool.",
+    "The investigators win the campaign!"
+   ],
+   "audio": "audio/children/blood-money-resolution-1.mp3"
+  },
+  {
+   "id": "blood-money-resolution-2",
+   "step": "blood-money",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 30,
+   "paragraphs": [
+    "You and the few guests you saved flee the penthouse as the Arkham police arrive. You watch as they rush into the penthouse, but you don’t stick around, heading out into Arkham just as the first rays of the morning sun peek out over the Miskatonic River."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators failed to stop the children of blood.",
+    "Each investigator suffers 1 physical trauma and 1 mental trauma, as they never fully recover from the horrors of the Cult of the Sanguine Order.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 1 bonus experience for each Civilian enemy beneath the scenario reference card when the scenario ended.",
+    "Each investigator who does not have The Blood Blight weakness and who ended the scenario with 2 or more  tokens sealed on their investigator becomes the bearer of a set-aside The Blood Blight weakness.\n  • If at least 1 investigator has The Blood Blight weakness in their deck, the investigators have earned the Chosen of Zburamoarte campaign reward card. Add this card to the player card pool.",
+    "The investigators win the campaign!"
+   ],
+   "audio": "audio/children/blood-money-resolution-2.mp3"
+  },
+  {
+   "id": "epilogue-epilogue-1",
+   "step": "epilogue",
+   "kind": "intro",
+   "title": "Epilogue 1",
+   "head": "Epilogue 1",
+   "page": 31,
+   "when": [
+    {
+     "note": "failed",
+     "recorded": true
+    }
+   ],
+   "paragraphs": [
+    "With no other choice, you put the penthouse of Arkham’s Northside district behind you. No matter how far you go, you worry there won’t be enough distance between you and the monsters that ravaged the party and turned it into a bloodbath. It doesn’t take long for word of those events to spread throughout Arkham, and for more disappearances to take place as the creatures continue to hunt and feed in the dead of night. Eventually you decide to leave the city, relocating to Boston and thinking that at long last you can try and forget about the calamity on the Miskatonic. But no matter how far you go, no matter how close you are to forgetting everything, in a matter of months you hear reports similar to those that led up to the chaos that plagued Arkham. The tainted blood of Zburamoarte and the machinations of the Cult of the Sanguine Order are spreading across New England. How long will it be before you have nowhere else to run?"
+   ],
+   "instructions": [],
+   "audio": "audio/children/epilogue-epilogue-1.mp3"
+  },
+  {
+   "id": "epilogue-epilogue-2",
+   "step": "epilogue",
+   "kind": "intro",
+   "title": "Epilogue 2",
+   "head": "Epilogue 2",
+   "page": 31,
+   "when": [
+    {
+     "note": "stopped",
+     "recorded": true
+    },
+    {
+     "note": "z-defeated",
+     "recorded": true
+    }
+   ],
+   "paragraphs": [
+    "The events of the penthouse in Northside finally behind you, it seems that at long last the city of Arkham can breathe a sigh of relief. As the days begin to pass, the people who were subjected to the tainted blood of Zburamoarte at the hands of the cult begin to recover. They are weak, disoriented, and lacking any memory of their transformations. Against all odds, it seems that the diabolical machinations of Howard Wilkes and the Cult of the Sanguine Order are finally put to rest."
+   ],
+   "instructions": [
+    "If the investigators spared Julia Stern, skip to Epilogue 4."
+   ],
+   "audio": "audio/children/epilogue-epilogue-2.mp3"
+  },
+  {
+   "id": "epilogue-epilogue-3",
+   "step": "epilogue",
+   "kind": "intro",
+   "title": "Epilogue 3",
+   "head": "Epilogue 3",
+   "page": 31,
+   "when": [
+    {
+     "note": "stopped",
+     "recorded": true
+    },
+    {
+     "note": "z-defeated",
+     "recorded": false
+    }
+   ],
+   "paragraphs": [
+    "The events of the penthouse in Northside finally behind you, it seems that at long last the city of Arkham can breathe a sigh of relief. As the days begin to pass, however, rumors and whispers of monsters in the night seem to return. In a matter of weeks, it seems Arkham is right back to where it started on that fateful night in the Waterfront District. More disappearances are reported throughout the city, and you fear the creatures have returned to hunt and feed in the dead of night. Eventually you decide to leave Arkham, relocating to Boston and thinking that at long last you can try and forget about the calamity on the Miskatonic. But no matter how far you go, no matter how close you are to forgetting everything, in a matter of months you hear reports similar to those that led up to the chaos that plagued Arkham. The tainted blood of Zburamoarte, and the machinations of the Cult of the Sanguine Order, have returned, and are spreading across New England. How long will it be before you have nowhere else to run?"
+   ],
+   "instructions": [],
+   "audio": "audio/children/epilogue-epilogue-3.mp3"
+  },
+  {
+   "id": "epilogue-epilogue-4",
+   "step": "epilogue",
+   "kind": "intro",
+   "title": "Epilogue 4",
+   "head": "Epilogue 4",
+   "page": 31,
+   "when": [
+    {
+     "note": "stopped",
+     "recorded": true
+    },
+    {
+     "note": "julia-spared",
+     "recorded": true
+    }
+   ],
+   "paragraphs": [
+    "Weeks later, you find yourself walking down the sidewalk of Water Street once again. That bloody and desperate night seems like a distant memory fading into shadows as the sun rises from the Eastern horizon. As you continue on your way, you catch a glimpse of a familiar face—a middle-aged woman, with long dark hair pulled back into a tight bun, dressed in the blue coveralls of a factory worker. She looks up as she crosses the street, and your eyes meet for a brief moment. She doesn’t recognize you, but you know immediately that it’s Julia. She offers a polite smile before she continues on, eventually disappearing into the growing crowds."
+   ],
+   "instructions": [],
+   "audio": "audio/children/epilogue-epilogue-4.mp3"
+  }
+ ]
+}

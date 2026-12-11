@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowRight, Minus, Plus, RotateCcw, Sparkle, Zap } from 'lucide-react';
+import { Minus, Plus, Sparkle } from 'lucide-react';
 import { SKILL_ICON, type Skill } from './model/types';
 import type { RulesTarget } from './model/rules';
 
@@ -31,23 +31,25 @@ export const layoutFor = (w: number): TrackerLayout => (w >= 1050 ? 'wide' : w >
 
 // ---------- Small pieces ----------
 
-const SYMBOLS: Record<string, (size: number) => ReactNode> = {
-  '⚡': (s) => <Zap size={s} fill="currentColor" strokeWidth={1.5} aria-label="free" />,
-  '➡': (s) => <ArrowRight size={s} strokeWidth={3} aria-label="action" />,
-  '⟲': (s) => <RotateCcw size={s} strokeWidth={2.75} aria-label="reaction" />,
+const SYMBOLS: Record<string, { glyph: string; label: string }> = {
+  '⚡': { glyph: 'fast', label: 'free' },
+  '➡': { glyph: 'action', label: 'action' },
+  '⟲': { glyph: 'reaction', label: 'reaction' },
 };
 
-/** Text with the game's ⚡ / ➡ / ⟲ symbols drawn as icons in the text colour (the emoji are
- *  pale yellow and hard to see on parchment). */
+/** Text with the game's ⚡ / ➡ / ⟲ symbols drawn with the game's own icons (from the Arkham
+ *  Horror font embedded in the bundled PDFs), in the text colour. */
 export function Rich({ text, size = '1.1em' }: { text: string; size?: number | string }) {
   const parts = text.split(/([⚡➡⟲])\uFE0F?/u);
   if (parts.length === 1) return <>{text}</>;
-  return <>{parts.map((p, i) => (i % 2 ? <span key={i} style={{ display: 'inline-flex', verticalAlign: '-0.15em', margin: '0 1px' }}>{SYMBOLS[p](size as number)}</span> : p))}</>;
+  return <>{parts.map((p, i) => (i % 2
+    ? <span key={i} role="img" aria-label={SYMBOLS[p].label} style={{ display: 'inline-flex', verticalAlign: '-0.15em', margin: '0 1px' }}><Glyph name={SYMBOLS[p].glyph} size={size} /></span>
+    : p))}</>;
 }
 
-/** One of the game's glyphs (template PNG), tinted with the current text colour. */
-export function Glyph({ name, size = 18, style }: { name: string; size?: number; style?: CSSProperties }) {
-  const url = `url(img/${name}.png)`;
+/** One of the game's symbols (SVG from the icon font in the PDFs), tinted with the current text colour. */
+export function Glyph({ name, size = 18, style }: { name: string; size?: number | string; style?: CSSProperties }) {
+  const url = `url(img/glyphs/${name}.svg)`;
   return <span className="glyph" aria-hidden style={{ width: size, height: size, WebkitMaskImage: url, maskImage: url, ...style }} />;
 }
 export const SkillIcon = ({ skill, size = 18 }: { skill: Skill; size?: number }) => <Glyph name={SKILL_ICON[skill]} size={size} />;

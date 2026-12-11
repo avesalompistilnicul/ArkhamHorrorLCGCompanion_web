@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BookMarked, BookOpenText, ChevronLeft, Crown, Flame, Info, LibraryBig } from 'lucide-react';
+import { BookMarked, BookOpenText, ChevronLeft, ClipboardList, Crown, Flame, Info, LibraryBig } from 'lucide-react';
+import { SetupGuideSheet } from './campaign/SetupGuide';
 import { useNav } from '../nav';
 import { useStore } from '../store';
 import { Ornament, useUI } from '../ui';
@@ -14,6 +15,7 @@ export function Setup() {
   const [count, setCount] = useState(2);
   const [names, setNames] = useState(['', '', '', '']);
   const [lead, setLead] = useState(0);
+  const [guide, setGuide] = useState(false);
 
   const begin = () => {
     const chosen = names.slice(0, count).map((n, i) => n.trim() || `Investigator ${i + 1}`);
@@ -75,11 +77,16 @@ export function Setup() {
             <div className="row gap6 t-caption soft"><Info size={14} /> Tap the crown to choose the lead investigator. Player order starts with them.</div>
           </section>
 
+          <button className="btn-secondary" onClick={() => setGuide(true)}><ClipboardList size={17} /> Setup guide</button>
           <button className="btn-primary" disabled={!SUPPORTED.has(count)} onClick={begin}>
             <Flame size={18} /> Begin the Investigation
           </button>
         </div>
       </main>
+      {guide && (
+        <SetupGuideSheet onClose={() => setGuide(false)} onBegin={SUPPORTED.has(count) ? () => { setGuide(false); begin(); } : undefined}
+          info={{ investigators: names.slice(0, count).map((n, i) => ({ name: n.trim() || `Investigator ${i + 1}` })), lead: names[lead]?.trim() || `Investigator ${lead + 1}` }} />
+      )}
     </div>
   );
 }

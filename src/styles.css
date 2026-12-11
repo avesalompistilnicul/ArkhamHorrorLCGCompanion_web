@@ -460,3 +460,12 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 }
 .campaign-banner { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; background: var(--frame); color: var(--parchment); font-size: 14px; }
 .campaign-banner .link-btn { color: var(--gold); }
+.story p { font-style: italic; font-size: 18px; line-height: 1.55; margin: 12px 0; color: var(--ink); }
+.story-title { font-weight: 700; font-size: 24px; color: var(--teal); letter-spacing: 0.5px; }
+.story.reading p { color: #1d150c; }
+.story.reading .story-title { color: var(--blood); }
+.play-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--frame); color: var(--parchment); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+@media (max-width: 500px) { .story p { font-size: 17px; } }
+.story-steps { margin: 10px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.story-steps li { margin: 4px 0; }
+.story-steps ul { padding-left: 18px; }

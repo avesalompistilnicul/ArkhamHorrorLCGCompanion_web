@@ -1,9 +1,9 @@
-import { BookMarked, BookOpenText, Flame, LibraryBig, Map as MapIcon, Swords, Timer, Trophy, Skull } from 'lucide-react';
+import { BookMarked, BookOpenText, Flame, LibraryBig, Map as MapIcon, Search, Swords, Timer, Trophy, Skull } from 'lucide-react';
 import { readSave, useStore } from '../../store';
 import { useCampaigns } from '../../campaignStore';
 import { useNav } from '../../nav';
 import { Ornament, useUI } from '../../ui';
-import { campaignDef, DIFFICULTY_TITLE } from '../../model/campaigns';
+import { CAMPAIGNS, campaignDef, DIFFICULTY_TITLE } from '../../model/campaigns';
 import { currentStep, investigatorLabel, isFinished, type Campaign } from '../../model/campaign';
 
 export function MainMenu() {
@@ -33,12 +33,23 @@ export function MainMenu() {
             <div style={{ padding: '8px 40px 0' }}><Ornament /></div>
           </div>
 
-          {active.length > 0 && (
-            <section className="stack gap10" aria-label="Continue campaign">
-              <div className="sidebar-heading">Continue campaign</div>
-              {active.map((c) => <CampaignTile key={c.id} c={c} onOpen={() => nav.go({ name: 'hub', id: c.id })} />)}
-            </section>
-          )}
+          <section className="stack gap10" aria-label="Campaigns">
+            {active.length > 0 && <div className="sidebar-heading">Continue campaign</div>}
+            {active.map((c) => <CampaignTile key={c.id} c={c} onOpen={() => nav.go({ name: 'hub', id: c.id })} />)}
+            <button className="menu-tile" onClick={() => nav.go({ name: 'newCampaign' })}>
+              <span className="mt-icon"><MapIcon size={22} /></span>
+              <span className="flex1"><div className="mt-title">New campaign</div><div className="mt-sub">Brethren of Ash or Children of Blood, with the campaign log and chaos bag kept for you.</div></span>
+            </button>
+            <button className="menu-tile blood" onClick={() => nav.go({ name: 'standalone' })}>
+              <span className="mt-icon"><Swords size={22} /></span>
+              <span className="flex1"><div className="mt-title">New standalone campaign scenario</div><div className="mt-sub">Play one scenario from a campaign on its own, with its standalone chaos bag.</div></span>
+            </button>
+            <button className="menu-tile" onClick={() => nav.go({ name: 'oneShot' })}>
+              <span className="mt-icon" style={{ background: 'var(--gold)' }}><Search size={22} /></span>
+              <span className="flex1"><div className="mt-title">New one-shot scenario</div><div className="mt-sub">Scenarios made to be played on their own: {CAMPAIGNS.filter((c) => c.oneShot).map((c) => c.title).join(', ')}.</div></span>
+            </button>
+          </section>
+
           {saved && (
             <button className="menu-tile" onClick={store.loadSavedGame}>
               <span className="mt-icon" style={{ background: 'var(--teal)' }}><BookMarked size={22} /></span>
@@ -46,28 +57,13 @@ export function MainMenu() {
             </button>
           )}
 
-          <section className="stack gap10">
-            <div className="sidebar-heading">New game</div>
-            <button className="menu-tile" onClick={() => nav.go({ name: 'newCampaign' })}>
-              <span className="mt-icon"><MapIcon size={22} /></span>
-              <span className="flex1"><div className="mt-title">New campaign</div><div className="mt-sub">Brethren of Ash or Children of Blood, with the campaign log and chaos bag kept for you.</div></span>
-            </button>
-            <button className="menu-tile blood" onClick={() => nav.go({ name: 'standalone' })}>
-              <span className="mt-icon"><Swords size={22} /></span>
-              <span className="flex1"><div className="mt-title">New standalone scenario</div><div className="mt-sub">Play one scenario on its own, with its standalone chaos bag.</div></span>
-            </button>
-            <button className="menu-tile" onClick={() => nav.go({ name: 'quick' })}>
-              <span className="mt-icon" style={{ background: 'var(--frame-light)' }}><Timer size={22} /></span>
-              <span className="flex1"><div className="mt-title">Quick game</div><div className="mt-sub">Just the round tracker and skill tests.</div></span>
-            </button>
-          </section>
-
           {finished.length > 0 && (
             <section className="stack gap10" aria-label="Finished campaigns">
               <div className="sidebar-heading">Finished campaigns</div>
               {finished.map((c) => <CampaignTile key={c.id} c={c} onOpen={() => nav.go({ name: 'hub', id: c.id })} />)}
             </section>
           )}
+          <button className="link-btn" style={{ alignSelf: 'center' }} onClick={() => nav.go({ name: 'quick' })}><Timer size={14} /> Quick game: just the round tracker</button>
         </div>
       </main>
     </div>

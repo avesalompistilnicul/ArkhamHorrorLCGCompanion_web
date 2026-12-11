@@ -8,6 +8,9 @@ import {
 } from '../../model/campaigns';
 import { newCampaign, standaloneBag } from '../../model/campaign';
 import { BagView, GuideLink } from './common';
+import { storyFor } from '../../model/story';
+import { StorySheet } from './Story';
+import { SetupGuideSheet } from './SetupGuide';
 
 const OTHER = '__other';
 /** The round tracker handles two investigators for now. */
@@ -18,7 +21,9 @@ const nameOf = (p: Pick) => (p.investigator === OTHER ? p.other.trim() : p.inves
 
 /** New campaign (choose campaign → difficulty → investigators) or new standalone scenario
  *  (choose scenario → difficulty → investigators). */
-export function NewGame({ mode }: { mode: 'campaign' | 'standalone' }) {
+export function NewGame({ mode: kind }: { mode: 'campaign' | 'standalone' | 'oneShot' }) {
+  const mode = kind === 'campaign' ? 'campaign' : 'standalone';
+  const list = CAMPAIGNS.filter((c) => !!c.oneShot === (kind === 'oneShot'));
   const nav = useNav();
   const store = useStore();
   const campaigns = useCampaigns();
@@ -45,11 +50,16 @@ export function NewGame({ mode }: { mode: 'campaign' | 'standalone' }) {
       campaigns.add(c);
       nav.go({ name: 'hub', id: c.id });
     } else if (step) {
-      store.start(names, lead, { kind: 'standalone', def: def.id, stepId: step.id, difficulty, bag: standaloneBag(def.id, step.id, difficulty).bag });
+      setFlow(storyFor(def.id, step.id, 'intro').length ? 'story' : 'setup');
     }
   };
+  const [flow, setFlow] = useState<null | 'story' | 'setup'>(null);
+  const beginStandalone = () => {
+    if (!def || !step) return;
+    store.start(names, lead, { kind: 'standalone', def: def.id, stepId: step.id, difficulty, bag: standaloneBag(def.id, step.id, difficulty).bag });
+  };
 
-  const title = mode === 'campaign' ? 'New Campaign' : 'Standalone Scenario';
+  const title = kind === 'campaign' ? 'New Campaign' : kind === 'oneShot' ? 'One-Shot Scenario' : 'Standalone Campaign Scenario';
   return (
     <div className="screen parchment-bg">
       <header className="topbar">
@@ -64,7 +74,7 @@ export function NewGame({ mode }: { mode: 'campaign' | 'standalone' }) {
           {page === 0 && mode === 'campaign' && (
             <section className="stack gap10">
               <div className="t-heading" style={{ fontSize: 21 }}>Choose a campaign</div>
-              {CAMPAIGNS.map((c) => (
+              {list.map((c) => (
                 <button key={c.id} className={'choice' + (defId === c.id ? ' on' : '')} aria-pressed={defId === c.id} onClick={() => setDefId(c.id)}>
                   <span className={'radio' + (defId === c.id ? ' on' : '')} />
                   <span className="flex1">
@@ -80,16 +90,16 @@ export function NewGame({ mode }: { mode: 'campaign' | 'standalone' }) {
           {page === 0 && mode === 'standalone' && (
             <section className="stack gap14">
               <div className="t-heading" style={{ fontSize: 21 }}>Choose a scenario</div>
-              {CAMPAIGNS.map((c) => (
+              {list.map((c) => (
                 <div className="stack gap8" key={c.id}>
-                  <div className="sidebar-heading">{c.title}</div>
+                  {kind !== 'oneShot' && <div className="sidebar-heading">{c.title}</div>}
                   {c.steps.filter((s) => s.kind === 'scenario').map((s) => {
                     const on = defId === c.id && stepId === s.id;
                     return (
                       <button key={s.id} className={'choice' + (on ? ' on' : '')} aria-pressed={on} onClick={() => { setDefId(c.id); setStepId(s.id); }}>
                         <span className={'radio' + (on ? ' on' : '')} />
                         <span className="flex1">
-                          <div className="c-title">{s.numeral}. {s.title}</div>
+                          <div className="c-title">{s.numeral ? `${s.numeral}. ` : ''}{s.title}</div>
                           <div className="c-sub">{s.standalonePage ? `Standalone rules on page ${s.standalonePage}` : `Setup on page ${s.setupPage ?? s.page}`}</div>
                         </span>
                       </button>
@@ -169,6 +179,16 @@ export function NewGame({ mode }: { mode: 'campaign' | 'standalone' }) {
           )}
         </div>
       </main>
+      {flow === 'story' && def && step && (
+        <StorySheet def={def.id} passages={storyFor(def.id, step.id, 'intro')} heading="Scenario Intro" continueLabel="Continue to setup" autoPlay
+          onClose={() => setFlow(null)} onContinue={() => setFlow('setup')} />
+      )}
+      {flow === 'setup' && def && step && (
+        <SetupGuideSheet onClose={() => setFlow(null)} onBegin={beginStandalone} info={{
+          def: def.id, step, difficulty, standalone: true, bag: standaloneBag(def.id, step.id, difficulty).bag,
+          investigators: names.map((n) => ({ name: n })), lead: names[lead],
+        }} />
+      )}
     </div>
   );
 }

@@ -49,6 +49,8 @@ export interface Campaign {
   appliedBagChanges: string[];
   history: ScenarioRecord[];
   outcome: 'win' | 'lose' | null;
+  /** The campaign's prologue has been shown once, when the campaign began. */
+  prologueShown?: boolean;
   /** The scenario being played, saved on every change. */
   currentGame: GameState | null;
 }

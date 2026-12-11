@@ -1,0 +1,293 @@
+{
+ "campaign": "brethren",
+ "passages": [
+  {
+   "id": "prologue",
+   "step": "spreading-flames",
+   "kind": "campaign-start",
+   "title": "A Glorious Rebirth",
+   "page": 2,
+   "paragraphs": [
+    "Arkham has always been a little strange. It seems like every time you read the news, there’s a fresh report of some gruesome murder or sudden disappearance. A battered corpse in the Waterfront District. A missing police officer in French Hill. A bloody sigil drawn in the alley behind Velma’s Diner. The city has its share of crackpots and conspiracy theorists, sure, but even the most levelheaded observer can’t ignore the facts: there’s something wrong with this city.",
+    "However, most folks in Arkham don’t like to dwell on the bad. In the wake of the flood six months ago, the city is building itself back stronger than ever, with new money pouring in from outside investors. They say everything’s on the up-and-up, and it sure looks like it. But you know there’s always something more to the story.",
+    "Whatever lies ahead, you don’t have to face it alone. There are others like you who have encountered similar horrors, and who won’t settle for easy explanations or comforting distractions. They, too, know there is something to this city’s ancient curses and witch legends. Will you stand with them against the evils that lurk beyond mortal understanding? Or will you succumb, as so many have, to the terrors of the Mythos?"
+   ],
+   "audio": "audio/brethren/prologue.mp3"
+  },
+  {
+   "id": "spreading-flames-intro",
+   "step": "spreading-flames",
+   "kind": "intro",
+   "title": "Spreading Flames",
+   "page": 3,
+   "paragraphs": [
+    "Strange things are afoot in the city of Arkham. A recent spate of fires and grisly “accidents” have the entire city on edge. While the Arkham Advertiser has offered a few flimsy explanations, you and your associates are not so sure. Robed figures have been sighted near these odd happenings, and your mutual friend is convinced they are to blame. You agree to meet at your friend’s dormitory at Miskatonic University to try and get to the bottom of things. However, when you arrive, your friend’s room is empty and the dormitories are strangely quiet…"
+   ],
+   "audio": "audio/brethren/spreading-flames-intro.mp3"
+  },
+  {
+   "id": "smoke-and-mirrors-intro",
+   "step": "smoke-and-mirrors",
+   "kind": "intro",
+   "title": "Smoke and Mirrors",
+   "page": 6,
+   "paragraphs": [
+    "You follow Dr. Armitage back to his apartment. A veil of black smoke obscures the moon and stars as a warm breeze carries ash and embers through the familiar city streets.",
+    "“I’ve had my suspicions that something foul was afoot. Several students have disappeared in the last few weeks,” the head librarian tells you. “All of them began to exhibit strange behaviors after attending a supposedly exclusive ‘meeting’ off campus not long ago. They complained of horrible, incessant whispers and a strange bruise that suddenly appeared on their skin. And then, they vanished.”",
+    "Fearing the worst, you ask him about your friend. “They insisted we meet earlier today,” he replies. “They told me that an organization calling themselves the ‘Brethren of Ash’ have been inviting students and vulnerable citizens to these strange assemblies. Your friend listed a number of individuals who attended, although it is unclear whether they were prospective recruits or loyal adherents. Before they left, your friend spoke of another meeting tonight. A gathering of all the faithful. I don’t know why, but the thought of it fills me with an inutterable dread. And now your friend is gone,” he says dourly.",
+    "You resolve to interrogate the list of suspects and then meet at Velma’s Diner in Easttown before midnight. The head librarian suggests you use a light touch rather than a more heavy-handed approach, which could alert the cabal. However, you worry you will not have any other choice."
+   ],
+   "audio": "audio/brethren/smoke-and-mirrors-intro.mp3"
+  },
+  {
+   "id": "queen-of-ash-intro-1",
+   "step": "queen-of-ash",
+   "kind": "intro",
+   "title": "Queen of Ash",
+   "label": "Intro 1",
+   "page": 11,
+   "paragraphs": [
+    "Dr. Armitage thanks the waitress at Velma’s Diner as she sets two pieces of warm apple pie between you. The head librarian pushes one toward you with a strained smile. “Arkham is changing. The world is changing—for the worse, I fear—but at least we have pie.”",
+    "Together, you and Dr. Armitage piece together a disturbing picture of the situation at hand. “The Brethren of Ash are not conspirators,” Armitage says. “They are thralls, all of them. Thralls of an ancient goddess, one they call ‘Elokoss’.” Dr. Armitage shows you a grotesque woodcut of a gnarled tree with burning branches before continuing.",
+    "“After attending one of the cult’s secret gatherings, some prospective followers develop a strange bruise that marks them as one of Elokoss’s own. These followers are from all walks of life: rich and poor, weak and strong. Most importantly, these thralls have no idea that they are under her sway. Your mysterious pursuer is one such thrall. According to prophecy, the ‘Servant of Flame’ who attacked us at the university is the harbinger of the queen’s return. The servant gathers sacrifices to make way for their queen’s glorious rebirth. A rebirth they predict will happen this very evening.”"
+   ],
+   "audio": "audio/brethren/queen-of-ash-intro-1.mp3"
+  },
+  {
+   "id": "queen-of-ash-intro-2",
+   "step": "queen-of-ash",
+   "kind": "intro",
+   "title": "Queen of Ash",
+   "label": "Intro 2",
+   "page": 11,
+   "when": {
+    "note": "whereabouts",
+    "recorded": true
+   },
+   "paragraphs": [
+    "The thought of your friend being sacrificed chills you to your core. Rather than piece together circumstantial evidence, you suggest that you search the Servant of Flame’s residence for some clue. Your search turns up several leads. An invitation to a secret meeting. A pair of scuffed muddy boots. A record of bootlegging operations in the Waterfront District. A photo of three faces lit by candlelight in the dark. Everything points to the Arkham sewers.",
+    "“A bit foolish, wouldn’t you think, for a cult that worships fire to conduct their business in the sewers?” Armitage chuckles. “But I believe you are correct.”",
+    "Together, you resolve to scour the sewers for any trace of your friend."
+   ],
+   "audio": "audio/brethren/queen-of-ash-intro-2.mp3"
+  },
+  {
+   "id": "queen-of-ash-intro-3",
+   "step": "queen-of-ash",
+   "kind": "intro",
+   "title": "Queen of Ash",
+   "label": "Intro 3",
+   "page": 11,
+   "when": {
+    "note": "whereabouts",
+    "recorded": false
+   },
+   "paragraphs": [
+    "The thought of your friend being sacrificed chills you to your core. Together, you and Dr. Armitage pore over the precious few clues you have gathered. After several hours of mind-numbing analysis, Armitage theorizes that the Brethren of Ash are conducting their ritual in the Arkham sewers.",
+    "“A bit foolish, wouldn’t you think, for a cult that worships fire to conduct their business in the sewers?” Armitage chuckles. “But it’s the only lead we’ve got.”",
+    "Together, you resolve to scour the sewers for any trace of your friend."
+   ],
+   "audio": "audio/brethren/queen-of-ash-intro-3.mp3"
+  },
+  {
+   "id": "spreading-flames-no-resolution",
+   "step": "spreading-flames",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached (each investigator resigned or was defeated)",
+   "page": 4,
+   "paragraphs": [
+    "You awaken at the edge of campus, eyes stinging from the smoke, and watch in stunned silence as Miskatonic University burns. Embers dance in the sky above the conflagration like burning stars. Too exhausted to help, you watch a cadre of students struggle in vain to stop the blaze. First the observatory, then the dorms, and finally the science building succumb to the flames. Amidst the clamor, you find Dr. Henry Armitage standing under a birch tree, watching Orne Library burn. The flames lick the bones of the stately building clean, leaving behind a skeletal ruin. The head librarian is clearly in shock. His face goes ashen as you explain the odd circumstances surrounding your friend’s disappearance. Who was your burning nemesis? And what did the hooded figures patrolling the campus want?"
+   ],
+   "instructions": [
+    "In your campaign log, record Miskatonic University burned.",
+    "Each investigator suffers 1 mental trauma, as they are wracked with guilt for letting the university burn.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 2 bonus experience, as they reflect on the events of the night.",
+    "Proceed to Scenario II: Smoke and Mirrors."
+   ],
+   "audio": "audio/brethren/spreading-flames-no-resolution.mp3"
+  },
+  {
+   "id": "spreading-flames-resolution-1",
+   "step": "spreading-flames",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 4,
+   "paragraphs": [
+    "Mayhem unfolds as dozens of students work together to fight the raging inferno. Your mind races with a flurry of questions. Who was your pursuer? What did the hooded figures patrolling the campus actually want? And where is your friend? Dr. Armitage places one hand on your shoulder, startling you. “If we hope to find your friend and their kidnapper, we must leave now. I’ll explain everything on the way.” You look at the students, fighting bravely against the blaze, and then at the head librarian. You could stay and help, but it would cost you precious time."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators defeated their masked pursuer.",
+    "Choose an investigator to become the bearer of the Dr. Henry Armitage story asset. (Add that card to that investigator’s deck, ignoring deckbuilding restrictions. It does not count toward that investigator’s deck size.)",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 3 bonus experience, as they reflect on the events of the night.",
+    "The investigators must decide (choose one) :\n  • Stay and fight the fire! Proceed to Resolution 2 .\n  • “There’s no time. We have to go.” Skip to Resolution 3 ."
+   ],
+   "audio": "audio/brethren/spreading-flames-resolution-1.mp3"
+  },
+  {
+   "id": "spreading-flames-resolution-2",
+   "step": "spreading-flames",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 4,
+   "paragraphs": [
+    "Your eyes sting from the acrid smoke as you work hand in hand with the others to quench the hungry flames. You manage to hold the flames at bay until the Arkham Fire Department arrives on the scene. With the situation under control, you hasten to meet up with Dr. Armitage."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators saved Miskatonic University.",
+    "Each investigator earns 1 bonus experience and suffers 1 physical trauma from the burns they sustained while fighting the fires.",
+    "Proceed to Scenario II: Smoke and Mirrors."
+   ],
+   "audio": "audio/brethren/spreading-flames-resolution-2.mp3"
+  },
+  {
+   "id": "spreading-flames-resolution-3",
+   "step": "spreading-flames",
+   "kind": "resolution",
+   "title": "Resolution 3",
+   "head": "Resolution 3",
+   "page": 4,
+   "paragraphs": [
+    "You flee the campus with Dr. Armitage, leaving the university to its fate. The wail of sirens drowns out all other sounds as you follow the head librarian to his apartment."
+   ],
+   "instructions": [
+    "In your campaign log, record Miskatonic University burned.",
+    "Each investigator suffers 1 mental trauma, as they are wracked with guilt for letting the university burn.",
+    "Proceed to Scenario II: Smoke and Mirrors."
+   ],
+   "audio": "audio/brethren/spreading-flames-resolution-3.mp3"
+  },
+  {
+   "id": "smoke-and-mirrors-no-resolution",
+   "step": "smoke-and-mirrors",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached (each investigator resigned or was defeated)",
+   "page": 10,
+   "paragraphs": [
+    "On the cab ride to Velma’s Diner, you consider all that you’ve learned. Unfortunately, your search turned up plenty of leads but few solid results. You can only hope Dr. Armitage fared better."
+   ],
+   "instructions": [
+    "Reveal the enemy from the People of Arkham encounter set that was set aside at the beginning of the game. This is the true identity of the Servant of Flame enemy, a harbinger of Elokoss. In your campaign log, record [character name] is the harbinger of Elokoss.",
+    "Gather each Elite enemy in play and/or beneath a location when the scenario ended and shuffle them together facedown along with the harbinger of Elokoss, then draw one of them at random. If the enemy drawn…\n  • …is the harbinger of Elokoss, record the investigators discovered the cult’s whereabouts in your campaign log.\n  • …is any other enemy, record the investigators failed in their search in your campaign log.",
+    "If the Servant of Flame enemy is in the victory display, record the investigators killed the Servant of Flame in your campaign log.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display, along with 1 bonus experience for each enemy beneath the act when the scenario ended.",
+    "If the Servant of Flame enemy was beneath the act when the scenario ended, skip to Resolution 2. Otherwise, proceed to Scenario III: Queen of Ash."
+   ],
+   "audio": "audio/brethren/smoke-and-mirrors-no-resolution.mp3"
+  },
+  {
+   "id": "smoke-and-mirrors-resolution-1",
+   "step": "smoke-and-mirrors",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 10,
+   "paragraphs": [
+    "You hail a cab bound for Easttown and reflect on all that you’ve learned. Despite their attempts to hide their true identity, you’ve sussed out the real culprit. You only hope the information you gathered is enough to save your missing friend."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators discovered the cult’s whereabouts.",
+    "Reveal the enemy from the People of Arkham encounter set that was set aside at the beginning of the game. This is the harbinger of Elokoss. In your campaign log, record [character name] is the harbinger of Elokoss.",
+    "Check which enemies are in the victory display and/or under the act when the scenario ended and update your campaign log.\n  • If the Servant of Flame enemy is in the victory display, record the investigators killed the Servant of Flame.\n  • If there are 6 Elite enemies under the act, record the investigators scoured Arkham for answers.\n  • If there are 6 Elite enemies in the victory display, record the investigators stirred up trouble.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display, along with 1 bonus experience for each enemy beneath the act when the scenario ended.",
+    "If the Servant of Flame enemy was beneath the act when the scenario ended, proceed to Resolution 2. Otherwise, proceed to Scenario III: Queen of Ash."
+   ],
+   "audio": "audio/brethren/smoke-and-mirrors-resolution-1.mp3"
+  },
+  {
+   "id": "smoke-and-mirrors-resolution-2",
+   "step": "smoke-and-mirrors",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 10,
+   "paragraphs": [
+    "On your way to meet Dr. Armitage, you ask the cab to swing by the secure location where you kept your unconscious nemesis. The smell of smoke greets you as you enter, and the floors are black with soot. Despite your best efforts, the ghoulish figure escaped capture. The handcuffs you used to secure the servant were smashed—not melted or otherwise tampered with—suggesting that they had help in their escape."
+   ],
+   "instructions": [
+    "In your campaign log, record the Servant of Flame escaped.",
+    "Each investigator earns 1 bonus experience.",
+    "Proceed to Scenario III: Queen of Ash."
+   ],
+   "audio": "audio/brethren/smoke-and-mirrors-resolution-2.mp3"
+  },
+  {
+   "id": "queen-of-ash-no-resolution",
+   "step": "queen-of-ash",
+   "kind": "resolution",
+   "title": "No resolution",
+   "head": "If no resolution was reached (each investigator resigned or was defeated)",
+   "page": 13,
+   "paragraphs": [
+    "Dr. Armitage barely escapes the sewers alive, wracked with guilt at leaving his companions behind. By dawn, an unquenchable fire has spread through all of Easttown, claiming countless lives. Although the Arkham Fire Department tries its best, the flames rage for three days before finally dying out. Those who fled whisper of unspeakable visions—a terrifying, ghoulish faces staring out of the flames—that still haunt them. Doctors and nurses are still unable to identify the source of the victims’ strange bruises, which will not heal. Any trace of Armitage’s companions, as well as the Brethren of Ash, has been eradicated in the inferno."
+   ],
+   "instructions": [
+    "In your campaign log, record Elokoss was reborn.",
+    "Each investigator is killed.",
+    "The investigators lose the campaign."
+   ],
+   "audio": "audio/brethren/queen-of-ash-no-resolution.mp3"
+  },
+  {
+   "id": "queen-of-ash-resolution-1",
+   "step": "queen-of-ash",
+   "kind": "resolution",
+   "title": "Resolution 1",
+   "head": "Resolution 1",
+   "page": 13,
+   "paragraphs": [
+    "Against all odds, the vessel of the ancient evil Elokoss has been destroyed, and the cult’s plans to bring her to this plane foiled. Dr. Armitage tends to the cultists as they reawaken. You find your friend among them, frightened and confused, but otherwise unharmed. As you explain the awful events of the evening, they listen intently. While escorting them and the rest of the innocents out of the sewers, you notice a strange, familiar mark on their neck. The bruise has lightened, and is only faintly visible, but it is still there. It may only be a matter of time until the mark reawakens, and more followers of the Queen of Ash rise again to resurrect their goddess. You vow you will be ready, should that day come again."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators defeated Elokoss and the Brethren of Ash.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 5 bonus experience for defeating Elokoss and for saving their friend.",
+    "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool (see “Reward Cards” on page 23 of the rulebook).",
+    "Each investigator suffers 2 mental trauma and 2 physical trauma from their horrific experiences.",
+    "The investigators win the campaign!"
+   ],
+   "audio": "audio/brethren/queen-of-ash-resolution-1.mp3"
+  },
+  {
+   "id": "queen-of-ash-resolution-2",
+   "step": "queen-of-ash",
+   "kind": "resolution",
+   "title": "Resolution 2",
+   "head": "Resolution 2",
+   "page": 14,
+   "paragraphs": [
+    "A howling wind pelts you with cinders. Dr. Armitage pulls a battered tome out of the hands of a fallen cultist and chants a guttural, inhuman language. A loud crack, as of splitting timber, resounds through the cistern, and the flaming tree turns to powdery ash before your very eyes. All around you, the cultists drop their weapons and stop in their tracks, looking suddenly lost. They are no longer under Elokoss’s sway. You find your friend among them, frightened and confused, but otherwise unharmed. All trace of the mark on their neck has vanished, and the rest of the cult seem to have returned to normal, with no memory of the events of the evening. Still, your experience tonight leaves you fearful. In the months ahead, the slightest hint of smoke sets your pulse racing. The flames have subsided, but you can’t shake the nagging feeling that somewhere deep below the city, the embers of Elokoss’s rage continue to smolder."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators stopped Elokoss’s glorious rebirth.",
+    "Each investigator earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 5 bonus experience for stopping a blasphemous ritual.",
+    "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool (see “Reward Cards” on page 23 of the rulebook).",
+    "Each investigator suffers 2 mental trauma and 2 physical trauma from the events of the evening.",
+    "The investigators win the campaign!"
+   ],
+   "audio": "audio/brethren/queen-of-ash-resolution-2.mp3"
+  },
+  {
+   "id": "queen-of-ash-resolution-3",
+   "step": "queen-of-ash",
+   "kind": "resolution",
+   "title": "Resolution 3",
+   "head": "Resolution 3",
+   "page": 14,
+   "paragraphs": [
+    "The old sluice gate screeches open, loosing a deluge of fetid sewage. Down the corridors, you hear the torrent of water accompanied by the screams of countless cultists. Rather than try to run, you accept your fate. It is clear that there is no escape. You did what had to be done. As the muck rises rapidly to your ankles, then your knees, then your neck, you think of your friend and Dr. Armitage, and the countless others who have likely drowned. You sacrificed yourself and them to stop the return of an ancient evil. You only hope your sacrifice was not in vain."
+   ],
+   "instructions": [
+    "In your campaign log, record the investigators flooded the Brethren of Ash’s summoning ritual.",
+    "Each investigator who did not resign is killed.",
+    "Each investigator who did resign earns experience equal to the victory X value of each card in the victory display.\n  • Each investigator earns 3 bonus experience for escaping the deluge.",
+    "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool (see “Reward Cards” on page 23 of the rulebook).",
+    "Each surviving investigator suffers 3 mental trauma, as they are wracked with guilt for leaving their friends behind.",
+    "The investigators win the campaign, but it is only a matter of time until the followers of Elokoss rise again…"
+   ],
+   "audio": "audio/brethren/queen-of-ash-resolution-3.mp3"
+  }
+ ]
+}

@@ -14,7 +14,7 @@ import { NewGame } from './components/campaign/NewGame';
 import { CampaignHub } from './components/campaign/CampaignHub';
 import { CampaignLogSheet } from './components/campaign/CampaignLog';
 import { ResolutionSheet } from './components/campaign/Resolution';
-import { StandaloneBagSheet } from './components/campaign/InGame';
+import { StandaloneBagSheet, StandaloneResolutionsSheet } from './components/campaign/InGame';
 import { demoState } from './demo';
 
 function Root() {
@@ -26,6 +26,7 @@ function Root() {
   const [logFor, setLogFor] = useState<string | null>(null);
   const [resolutionFor, setResolutionFor] = useState<string | null>(null);
   const [bagOpen, setBagOpen] = useState(false);
+  const [resolutionsOpen, setResolutionsOpen] = useState(false);
   const openRules = useCallback((t?: RulesTarget) => setRules(t ?? { document: 'rulebook', page: 1 }), []);
   const ui = useMemo<UI>(() => ({ openRules, openGlossary: () => setGlossary(true) }), [openRules]);
   const nav = useMemo<Nav>(() => ({
@@ -34,6 +35,7 @@ function Root() {
     openCampaignLog: setLogFor,
     openResolution: setResolutionFor,
     openStandaloneBag: () => setBagOpen(true),
+    openStandaloneResolutions: () => setResolutionsOpen(true),
   }), [screen]);
 
   // A campaign's scenario is saved in the campaign on every change.
@@ -58,6 +60,7 @@ function Root() {
   else if (screen.name === 'quick') page = <Setup />;
   else if (screen.name === 'newCampaign') page = <NewGame key="c" mode="campaign" />;
   else if (screen.name === 'standalone') page = <NewGame key="s" mode="standalone" />;
+  else if (screen.name === 'oneShot') page = <NewGame key="o" mode="oneShot" />;
   else if (screen.name === 'hub') page = <CampaignHub id={screen.id} />;
   else page = <MainMenu />;
 
@@ -68,6 +71,7 @@ function Root() {
         {logFor && <CampaignLogSheet id={logFor} onClose={() => setLogFor(null)} />}
         {resolutionFor && <ResolutionSheet id={resolutionFor} onClose={() => setResolutionFor(null)} />}
         {bagOpen && <StandaloneBagSheet onClose={() => setBagOpen(false)} />}
+        {resolutionsOpen && <StandaloneResolutionsSheet onClose={() => setResolutionsOpen(false)} />}
         {glossary && <Glossary onClose={() => setGlossary(false)} />}
         {rules && <RulesViewer key={`${rules.document}-${rules.page}`} target={rules} onClose={() => setRules(null)} />}
       </NavContext.Provider>

@@ -11,8 +11,12 @@ import { ActionPips, Dialog, MenuButton, NumberedList, Ornament, RoomyContext, l
 import { StepRow, type StepStatus } from './StepRow';
 import { SkillTestView } from './SkillTest';
 import { ScenarioBanner, gameScenario } from './campaign/InGame';
+import { SetupGuideSheet, type SetupInfo } from './campaign/SetupGuide';
+import { StorySheet } from './campaign/Story';
+import { storyFor } from '../model/story';
+import { useCampaigns } from '../campaignStore';
 import { useNav } from '../nav';
-import { House, BookOpenCheck, ScrollText as LogIcon, ShoppingBag } from 'lucide-react';
+import { House, BookOpenCheck, ClipboardList, ScrollText as LogIcon, ShoppingBag, Volume2 } from 'lucide-react';
 
 export function Tracker() {
   const store = useStore();
@@ -26,6 +30,19 @@ export function Tracker() {
   const phase = currentPhase(state);
   const scenario = gameScenario(state);
   const ctx = state.context;
+  const campaigns = useCampaigns();
+  const [sheet, setSheet] = useState<null | 'setup' | 'story'>(null);
+  const campaign = ctx?.kind === 'campaign' ? campaigns.get(ctx.campaignId) : undefined;
+  const intro = scenario?.step ? storyFor(scenario.def.id, scenario.step.id, 'intro', campaign?.notes) : [];
+  const setupInfo: SetupInfo = {
+    def: scenario?.def.id, step: scenario?.step, difficulty: ctx?.kind === 'standalone' ? ctx.difficulty : campaign?.difficulty,
+    bag: ctx?.kind === 'standalone' ? ctx.bag : campaign?.bag, campaignPlay: ctx?.kind === 'campaign', standalone: ctx?.kind === 'standalone',
+    investigators: state.investigators.map((i) => {
+      const ci = campaign?.investigators.find((x) => (x.investigator || x.player) === i.name);
+      return { name: i.name, physical: ci?.physical, mental: ci?.mental };
+    }),
+    lead: state.investigators[state.leadIndex]?.name,
+  };
   const openGuide = () => scenario && ui.openRules({ document: scenario.def.guide, page: scenario.step?.setupPage ?? scenario.step?.page ?? 1 });
 
   const saveGame = () => {
@@ -63,6 +80,7 @@ export function Tracker() {
             ...(ctx?.kind === 'standalone' ? [
               { section: scenario?.step?.title, label: 'Chaos Bag', icon: <ShoppingBag size={17} />, onSelect: nav.openStandaloneBag },
               { section: scenario?.step?.title, label: 'Scenario Guide', icon: <BookOpen size={17} />, onSelect: openGuide },
+              ...(scenario?.step?.resolutions ? [{ section: scenario?.step?.title, label: 'Read a Resolution…', icon: <Flag size={17} />, onSelect: nav.openStandaloneResolutions }] : []),
             ] : []),
             { section: ctx ? 'Game' : undefined, label: 'Save Game', icon: <Save size={17} />, onSelect: saveGame },
             { section: ctx ? 'Game' : undefined, label: 'Skip Skill Test Steps', icon: <FastForward size={17} />, checked: store.skipSkillTestSteps, onSelect: () => store.setSkipSkillTestSteps(!store.skipSkillTestSteps) },
@@ -86,6 +104,8 @@ export function Tracker() {
             { section: 'Rules', label: 'Rulebook', icon: <Book size={17} />, onSelect: () => ui.openRules({ document: 'rulebook', page: 1 }) },
             { section: 'Rules', label: 'Arkham Grimoire', icon: <BookA size={17} />, onSelect: () => ui.openRules({ document: 'grimoire', page: 1 }) },
             ...(scenario ? [{ section: 'Rules', label: `${scenario.def.title} Guide`, icon: <BookOpen size={17} />, onSelect: openGuide }] : []),
+            ...(intro.length ? [{ section: 'Rules', label: 'Scenario Intro (narrated)', icon: <Volume2 size={17} />, onSelect: () => setSheet('story') }] : []),
+            { section: 'Rules', label: 'Setup Guide', icon: <ClipboardList size={17} />, onSelect: () => setSheet('setup') },
           ]}><CircleEllipsis size={21} /></MenuButton>
           <button className="icon-btn" aria-label="Glossary" title="Glossary" onClick={ui.openGlossary}><BookOpenText size={21} /></button>
         </div>
@@ -106,6 +126,8 @@ export function Tracker() {
           ]}
           onClose={() => setResetDialog(false)} />
       )}
+      {sheet === 'setup' && <SetupGuideSheet info={setupInfo} onClose={() => setSheet(null)} />}
+      {sheet === 'story' && scenario && <StorySheet def={scenario.def.id} passages={intro} heading="Scenario Intro" onClose={() => setSheet(null)} />}
       {restartDialog && ctx?.kind === 'campaign' && (
         <Dialog title="Restart the scenario?" message="This game is discarded and a new one starts. The campaign log is kept."
           actions={[
@@ -319,7 +341,10 @@ function GameOverPanel({ state }: { state: GameState }) {
           <button className="btn-secondary" style={{ width: '100%' }} onClick={() => store.reset(false)}><ScrollText size={17} /> Back to the Campaign</button>
         </>
       ) : (
-        <button className="btn-primary" onClick={() => store.reset(false)}><Flame size={18} /> {ctx ? 'Main Menu' : 'Start a New Game'}</button>
+        <>
+          {ctx?.kind === 'standalone' && <button className="btn-primary" onClick={nav.openStandaloneResolutions}><Flag size={18} /> Read the Resolution</button>}
+          <button className={ctx ? 'btn-secondary' : 'btn-primary'} style={{ width: '100%' }} onClick={() => store.reset(false)}><Flame size={18} /> {ctx ? 'Main Menu' : 'Start a New Game'}</button>
+        </>
       )}
       <button className="btn-secondary" style={{ width: '100%' }} disabled={!store.canUndo} onClick={store.undo}><Undo2 size={17} /> Undo Resign</button>
     </div>

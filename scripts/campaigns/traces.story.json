@@ -1,0 +1,9 @@
+{
+  "campaign": "traces",
+  "pdf": "public/pdfs/TracesToNowhere.pdf",
+  "passages": [
+    { "id": "intro", "step": "traces-to-nowhere", "kind": "intro", "title": "Traces to Nowhere", "page": 7,
+      "paragraphs": ["7:1", "7:2", "7:3", { "ref": "8:0", "strip": ["Proceed to Setup."] }] }
+  ],
+  "sections": [{ "step": "traces-to-nowhere", "pages": "25,26,27" }]
+}

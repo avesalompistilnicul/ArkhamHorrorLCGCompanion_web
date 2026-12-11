@@ -7,6 +7,10 @@ A gameplay aid for *Arkham Horror: The Card Game* (2026 core set), for the brows
 - **Campaign log** you can write in: investigators' experience, trauma, killed / insane, story assets and weaknesses; the campaign notes (record and cross out); the harbinger of Elokoss; your own notes; the chaos bag; and every scenario played. The entries the guide asks for at this point are offered as one-tap suggestions.
 - **Record resolution**: pick the resolution reached and the app pre-fills what that resolution records (log entries, bonus experience, trauma, story assets, chaos bag changes, extra instructions), ready to adjust before recording. The campaign then moves to the next step.
 - **Standalone scenarios** with the standalone chaos bag printed in the guide (or the campaign bag with its additions), and a guide button.
+- **Story and narration**: the campaign prologue when a campaign begins, each scenario's intro before setup, and the text of the resolution you choose, shown and narrated (with a stop button). Interludes and epilogues too.
+- **Setup guide**: a tick-off checklist of the campaign setup and each scenario's setup, filled in with your investigators, trauma, lead investigator and chaos bag, with page links.
+- **One-shot scenario**: Traces to Nowhere, standalone, with its intro and resolutions.
+- **The game's own symbols** (action, fast, reaction, skills, chaos tokens, blood) taken from the icon font in the PDFs.
 - **Campaign guides** in the rules viewer, opened at the right page from the campaign, the tracker's menu and its top bar.
 
 From the iPad app:
@@ -64,6 +68,8 @@ tests/              Vitest checks ported from the iPad app's specification
 
 ## Notes
 
+- To add another campaign guide, follow docs/ADDING_A_CAMPAIGN.md.
+- The narration is generated with Kokoro (open-weights TTS) from the guides' text.
 - The Rulebook, the Arkham Grimoire and the campaign guides belong to Fantasy Flight Games and are included with permission.
 - Undo history isn't saved: after loading a saved game, earlier steps can't be undone.
 - The app tracks the flow of the round, not the board: no resources, clues, doom, damage or horror.

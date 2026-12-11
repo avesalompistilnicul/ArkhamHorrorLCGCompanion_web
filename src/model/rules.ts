@@ -1,4 +1,4 @@
-export type RulesDocument = 'rulebook' | 'grimoire' | 'brethren' | 'children';
+export type RulesDocument = 'rulebook' | 'grimoire' | 'brethren' | 'children' | 'traces';
 
 export interface RulesTarget { document: RulesDocument; page: number }
 
@@ -31,6 +31,13 @@ export const DOCS: Record<RulesDocument, { title: string; short: string; url: st
     bookmarks: [['Blood Tokens', 3], ['Campaign Setup', 5], ['Prologue', 6], ['I: River of Blood', 7], ['I: Resolutions', 10],
       ['II: New Horizons', 12], ['II: Standalone', 15], ['II: Resolutions', 16], ['Interlude', 18], ['III: Blood Money', 21],
       ['III: Standalone', 24], ['III: Resolutions', 29], ['Epilogue', 31], ['Campaign Log', 34]],
+  },
+  traces: {
+    title: 'Traces to Nowhere',
+    short: 'Traces',
+    url: 'pdfs/TracesToNowhere.pdf',
+    bookmarks: [['Game Modes & Standalone Bags', 3], ['Side-story Rules', 4], ['Abducted & Rescued', 4], ['Scenario Intro', 7],
+      ['Setup', 8], ['Codex', 10], ['Interlude: The Culprit', 20], ['Resolutions', 25]],
   },
 };
 

@@ -1,0 +1,150 @@
+{
+  "campaign": "children",
+  "pdf": "public/pdfs/ChildrenOfBlood.pdf",
+  "passages": [
+    {
+      "id": "prologue",
+      "step": "prologue",
+      "kind": "campaign-start",
+      "title": "Prologue",
+      "page": 6,
+      "paragraphs": [
+        "6:1",
+        "6:2",
+        "6:3",
+        "6:4",
+        "6:5",
+        "7:0",
+        "7:1"
+      ]
+    },
+    {
+      "id": "river-of-blood-intro",
+      "step": "river-of-blood",
+      "kind": "intro",
+      "title": "River of Blood",
+      "page": 7,
+      "paragraphs": [
+        "7:5",
+        {
+          "ref": "7:6",
+          "strip": [
+            "Setup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-horizons-intro",
+      "step": "new-horizons",
+      "kind": "intro",
+      "title": "New Horizons",
+      "page": 12,
+      "paragraphs": [
+        "12:1"
+      ]
+    },
+    {
+      "id": "blood-money-intro",
+      "step": "blood-money",
+      "kind": "intro",
+      "title": "Blood Money",
+      "page": 21,
+      "paragraphs": [
+        "21:1",
+        {
+          "ref": "21:2",
+          "strip": [
+            "Setup"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "step": "river-of-blood",
+      "pages": "10,11"
+    },
+    {
+      "step": "new-horizons",
+      "pages": "16,17"
+    },
+    {
+      "step": "friends-in-low-places",
+      "pages": "18,19,20",
+      "kind": "intro",
+      "only": {
+        "Friends in Low Places 1": {
+          "title": "Interlude: Friends in Low Places"
+        }
+      }
+    },
+    {
+      "step": "friends-in-low-places",
+      "pages": "18,19,20",
+      "only": {
+        "Friends in Low Places 2": {},
+        "Friends in Low Places 3": {},
+        "Friends in Low Places 4": {},
+        "Friends in Low Places 5": {},
+        "Friends in Low Places 6": {}
+      }
+    },
+    {
+      "step": "blood-money",
+      "pages": "29,30"
+    },
+    {
+      "step": "epilogue",
+      "pages": "31",
+      "kind": "intro",
+      "only": {
+        "Epilogue 1": {
+          "when": [
+            {
+              "note": "failed",
+              "recorded": true
+            }
+          ]
+        },
+        "Epilogue 2": {
+          "when": [
+            {
+              "note": "stopped",
+              "recorded": true
+            },
+            {
+              "note": "z-defeated",
+              "recorded": true
+            }
+          ]
+        },
+        "Epilogue 3": {
+          "when": [
+            {
+              "note": "stopped",
+              "recorded": true
+            },
+            {
+              "note": "z-defeated",
+              "recorded": false
+            }
+          ]
+        },
+        "Epilogue 4": {
+          "when": [
+            {
+              "note": "stopped",
+              "recorded": true
+            },
+            {
+              "note": "julia-spared",
+              "recorded": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

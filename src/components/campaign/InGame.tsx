@@ -1,5 +1,8 @@
 // Campaign and standalone options inside the round tracker.
+import { useState } from 'react';
 import { BookOpen, Flag, ScrollText, ShoppingBag } from 'lucide-react';
+import { resolutionStory } from '../../model/story';
+import { StorySheet } from './Story';
 import { useStore } from '../../store';
 import { useNav } from '../../nav';
 import { Sheet, useUI } from '../../ui';
@@ -36,7 +39,10 @@ export function ScenarioBanner({ state }: { state: GameState }) {
             <button className="link-btn" onClick={() => nav.openResolution(ctx.campaignId)}><Flag size={14} /> Resolution</button>
           </>
         ) : (
-          <button className="link-btn" onClick={nav.openStandaloneBag}><ShoppingBag size={14} /> Chaos bag ({bagSize(ctx.bag)})</button>
+          <>
+            <button className="link-btn" onClick={nav.openStandaloneBag}><ShoppingBag size={14} /> Chaos bag ({bagSize(ctx.bag)})</button>
+            {step?.resolutions && <button className="link-btn" onClick={nav.openStandaloneResolutions}><Flag size={14} /> Resolutions</button>}
+          </>
         )}
       </div>
     </div>
@@ -62,6 +68,40 @@ export function StandaloneBagSheet({ onClose }: { onClose: () => void }) {
           {step?.standalonePage && <GuideLink def={def.id} page={step.standalonePage}>Standalone rules (p. {step.standalonePage})</GuideLink>}
           <SectionTitle>{bagSize(ctx.bag)} tokens</SectionTitle>
           <BagEditor bag={ctx.bag} blood={def.usesBloodTokens} onChange={(b) => store.mutate((s) => { if (s.context?.kind === 'standalone') s.context.bag = b; })} />
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/** For a standalone game: pick the resolution reached, then read it (narrated). Nothing is recorded. */
+export function StandaloneResolutionsSheet({ onClose }: { onClose: () => void }) {
+  const store = useStore();
+  const info = store.state ? gameScenario(store.state) : null;
+  const [chosen, setChosen] = useState<string | null>(null);
+  if (!info?.step?.resolutions) return null;
+  const { def, step } = info;
+  const r = step.resolutions!.find((x) => x.id === chosen);
+  if (r) {
+    return <StorySheet def={def.id} passages={resolutionStory(def.id, step.id, r, step.sharedResolution)} heading={r.label.split(' (')[0]} autoPlay
+      onClose={() => setChosen(null)} />;
+  }
+  return (
+    <Sheet onClose={onClose} medium label="Resolutions">
+      <header className="topbar">
+        <div className="side" />
+        <div className="title"><div className="main">Which resolution?</div><div className="sub">{step.title}</div></div>
+        <div className="side right"><button className="text-btn" onClick={onClose}>Close</button></div>
+      </header>
+      <div className="scroll">
+        <div className="stack gap8" style={{ padding: 16 }}>
+          {step.resolutions!.map((x) => (
+            <button key={x.id} className="choice" onClick={() => setChosen(x.id)}>
+              <span className="radio" />
+              <span className="flex1"><div className="c-title" style={{ fontSize: 15 }}>{x.label}</div><div className="c-sub">Page {x.page} · read and narrate</div></span>
+            </button>
+          ))}
+          {step.resolutionsPage && <GuideLink def={def.id} page={step.resolutionsPage} />}
         </div>
       </div>
     </Sheet>

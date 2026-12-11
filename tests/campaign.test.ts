@@ -81,3 +81,30 @@ describe('campaign data', () => {
     expect(migrateCampaigns([{ id: 'a', def: 'brethren' }, null, 3])[0].notes).toEqual([]);
   });
 });
+
+describe('story', () => {
+  it('belongs to real steps and notes, and has its narration', async () => {
+    const { existsSync } = await import('node:fs');
+    const { storyFor, conds } = await import('../src/model/story');
+    for (const def of CAMPAIGNS) {
+      const passages = def.steps.flatMap((s) => [...storyFor(def.id, s.id, 'campaign-start'), ...storyFor(def.id, s.id, 'intro')]);
+      expect(passages.length).toBeGreaterThan(0);
+      for (const p of passages) {
+        expect(p.paragraphs.every((t) => t.length > 10)).toBe(true);
+        for (const c of conds(p.when)) expect(def.notes.map((n) => n.id)).toContain(c.note);
+        expect(existsSync(`public/${p.audio}`)).toBe(true);
+      }
+    }
+    const { resolutionStory } = await import('../src/model/story');
+    for (const def of CAMPAIGNS) for (const s of def.steps) for (const r of s.resolutions ?? []) {
+      if (s.kind === 'prologue') continue;
+      const texts = resolutionStory(def.id, s.id, r, s.sharedResolution);
+      expect(texts.length, `${def.id} ${s.id} ${r.id}`).toBeGreaterThan(0);
+      for (const t of texts) expect(existsSync(`public/${t.audio}`), t.audio).toBe(true);
+      if (s.sharedResolution && !r.noShared) expect(texts.at(-1)?.head).toBe(s.sharedResolution);
+    }
+    const queen = (notes: string[]) => storyFor('brethren', 'queen-of-ash', 'intro', notes).map((p) => p.label);
+    expect(queen(['whereabouts'])).toEqual(['Intro 1', 'Intro 2']);
+    expect(queen([])).toEqual(['Intro 1', 'Intro 3']);
+  });
+});

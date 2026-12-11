@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Check, Info } from 'lucide-react';
+import { Check, Info, Volume2 } from 'lucide-react';
+import { resolutionStory } from '../../model/story';
+import { StorySheet } from './Story';
 import { useCampaigns } from '../../campaignStore';
 import { useStore } from '../../store';
 import { BulletList, Sheet, ValueStepper } from '../../ui';
@@ -32,6 +34,7 @@ function Form({ c, onClose }: { c: Campaign; onClose: () => void }) {
   const step = currentStep(c)!;
   const options = [...(step.resolutions ?? []), OTHER];
   const [entry, setEntry] = useState<ResolutionEntry | null>(null);
+  const [reading, setReading] = useState(false);
   const r = entry?.resolution ?? null;
   const set = (f: (e: ResolutionEntry) => void) => setEntry((e) => { if (!e) return e; const d = structuredClone(e); f(d); return d; });
   const stepNotes = def.notes.filter((n) => n.step === step.id);
@@ -71,7 +74,7 @@ function Form({ c, onClose }: { c: Campaign; onClose: () => void }) {
             {options.map((o) => {
               const on = r?.id === o.id;
               return (
-                <button key={o.id} className={'choice' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setEntry(defaultResolutionEntry(c, step, o))}>
+                <button key={o.id} className={'choice' + (on ? ' on' : '')} aria-pressed={on} onClick={() => { setEntry(defaultResolutionEntry(c, step, o)); if (o !== OTHER && resolutionStory(def.id, step.id, o, step.sharedResolution).length) setReading(true); }}>
                   <span className={'radio' + (on ? ' on' : '')} />
                   <span className="flex1">
                     <div className="c-title" style={{ fontSize: 15 }}>{o.label}</div>
@@ -86,7 +89,12 @@ function Form({ c, onClose }: { c: Campaign; onClose: () => void }) {
           {entry && (
             <>
               {r && r !== OTHER && r.page > 0 && (
-                <div className="row gap8"><GuideLink def={def.id} page={r.page}>Read this resolution in the guide (p. {r.page})</GuideLink></div>
+                <div className="row gap14" style={{ flexWrap: 'wrap' }}>
+                  {resolutionStory(def.id, step.id, r, step.sharedResolution).length > 0 && (
+                    <button className="link-btn" onClick={() => setReading(true)}><Volume2 size={14} /> Read and narrate this resolution</button>
+                  )}
+                  <GuideLink def={def.id} page={r.page}>Guide p. {r.page}</GuideLink>
+                </div>
               )}
               {r?.also && (
                 <section className="stack gap8">
@@ -211,6 +219,10 @@ function Form({ c, onClose }: { c: Campaign; onClose: () => void }) {
           )}
         </div>
       </div>
+      {reading && r && r !== OTHER && (
+        <StorySheet def={def.id} passages={resolutionStory(def.id, step.id, r, step.sharedResolution)} heading={r.label.split(' (')[0]}
+          continueLabel="Continue to the campaign log" autoPlay onClose={() => setReading(false)} onContinue={() => setReading(false)} />
+      )}
     </>
   );
 }

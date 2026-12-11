@@ -5,7 +5,7 @@ import {
 import { useGame, useStore } from '../store';
 import { ACTIONS, ACTION_SUMMARY, ACTION_TITLE, type ActionKind, SKILL_TITLE, provokesAoO, testedSkill } from '../model/types';
 import { gainAction, resign, takeAction } from '../model/engine';
-import { ActionPips, Dialog, Rich, SkillIcon, useRoomy } from '../ui';
+import { ActionPips, Dialog, Glyph, Rich, SkillIcon, useRoomy } from '../ui';
 
 const ICON: Partial<Record<ActionKind, typeof Hand>> = {
   move: Footprints, draw: Layers, resource: CircleDollarSign, play: Hand, activate: ArrowRightCircle,
@@ -64,7 +64,7 @@ export function ActionPanel() {
           return (
             <button key={a} className="action-btn" disabled={none} onClick={() => tap(a)} title={ACTION_SUMMARY[a]}>
               <span style={{ width: iconSize, display: 'inline-flex', justifyContent: 'center', flexShrink: 0 }}>
-                {skill ? <SkillIcon skill={skill} size={iconSize} /> : Icon && <Icon size={roomy ? 28 : 19} />}
+                {skill ? <SkillIcon skill={skill} size={iconSize} /> : a === 'activate' ? <Glyph name="action" size={roomy ? 28 : 19} /> : Icon && <Icon size={roomy ? 28 : 19} />}
               </span>
               <span className="stack flex1" style={{ minWidth: 0, gap: roomy ? 3 : 0 }}>
                 <span className="a-title">{ACTION_TITLE[a]}</span>

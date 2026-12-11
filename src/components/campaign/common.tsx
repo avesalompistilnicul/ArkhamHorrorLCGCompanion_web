@@ -1,4 +1,4 @@
-import { BookOpen, Droplet } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { BAG_ORDER, bagSize, campaignDef, type ChaosBag } from '../../model/campaigns';
 import { Glyph, ValueStepper, useUI } from '../../ui';
@@ -14,7 +14,7 @@ export function TokenCoin({ k, size = 30 }: { k: string; size?: number }) {
   return (
     <span className={'coin-sm' + (k === 'blood' ? ' blood' : '') + (k === 'elderSign' || k === 'autoFail' ? ' elder' : '')}
       style={{ width: size, height: size, fontSize: size * 0.42 }} title={sym ?? k} aria-label={sym ?? k}>
-      {k === 'blood' ? <Droplet size={size * 0.55} fill="currentColor" /> : sym ? <Glyph name={`token-${k}`} size={size * 0.62} /> : k}
+      {sym ? <Glyph name={`token-${k}`} size={size * 0.62} /> : k}
     </span>
   );
 }

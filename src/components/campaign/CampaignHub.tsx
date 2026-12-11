@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  BookOpen, Check, ChevronLeft, Crown, Flag, Play, RotateCcw, ScrollText, Skull, Trash2, Trophy,
+  BookOpen, Check, ChevronLeft, ClipboardList, Crown, Flag, Play, RotateCcw, ScrollText, Skull, Trash2, Trophy, Volume2,
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { useCampaigns } from '../../campaignStore';
@@ -9,6 +9,9 @@ import { BulletList, Dialog, Ornament, useUI } from '../../ui';
 import { bagSize, campaignDef, DIFFICULTY_TITLE, type CampaignStep } from '../../model/campaigns';
 import { completeStep, currentStep, investigatorLabel, isFinished, toggleBagChange, type Campaign } from '../../model/campaign';
 import { BagView, GuideLink, SectionTitle } from './common';
+import { storyFor } from '../../model/story';
+import { StorySheet } from './Story';
+import { SetupGuideSheet, type SetupInfo } from './SetupGuide';
 
 const KIND_TITLE: Record<CampaignStep['kind'], string> = { prologue: 'Prologue', scenario: 'Scenario', interlude: 'Interlude', epilogue: 'Epilogue' };
 export const stepBadge = (s: CampaignStep) => s.numeral ?? KIND_TITLE[s.kind].slice(0, 3);
@@ -47,10 +50,25 @@ function Hub({ c }: { c: Campaign }) {
   const active = c.investigators.filter((i) => i.status === 'active');
   const lead = Math.min(c.leadIndex, Math.max(0, active.length - 1));
 
-  const start = () => {
+  const [flow, setFlow] = useState<null | 'prologue' | 'story' | 'setup' | 'storyOnly' | 'setupOnly'>(null);
+  const prologue = storyFor(def.id, def.steps[0].id, 'campaign-start');
+  useEffect(() => {
+    if (!c.prologueShown && prologue.length) setFlow('prologue');
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const intro = selected ? storyFor(def.id, selected.id, 'intro', c.notes) : [];
+  const stepStory = selected ? [...storyFor(def.id, selected.id, 'campaign-start'), ...intro] : [];
+  const setupInfo: SetupInfo = {
+    def: def.id, step: selected, difficulty: c.difficulty, bag: c.bag, campaignPlay: true,
+    campaignSetup: !c.history.some((h) => def.steps.find((s) => s.id === h.stepId)?.kind === 'scenario'),
+    investigators: active.map((i) => ({ name: investigatorLabel(i), physical: i.physical, mental: i.mental })),
+    lead: active[lead] ? investigatorLabel(active[lead]) : undefined,
+  };
+  const begin = () => {
     if (!selected) return;
+    setFlow(null);
     store.start(active.map(investigatorLabel), lead, { kind: 'campaign', campaignId: c.id, def: c.def, stepId: selected.id });
   };
+  const start = () => setFlow(intro.length ? 'story' : 'setup');
   const resume = () => c.currentGame && store.resume(c.currentGame);
 
   return (
@@ -90,6 +108,12 @@ function Hub({ c }: { c: Campaign }) {
                 {selected.resolutionsPage && <GuideLink def={def.id} page={selected.resolutionsPage}>Resolutions (p. {selected.resolutionsPage})</GuideLink>}
               </div>
               {selected.reminders && <BulletList lines={selected.reminders} />}
+              {(stepStory.length > 0 || selected.kind === 'scenario') && (
+                <div className="row gap14" style={{ flexWrap: 'wrap' }}>
+                  {stepStory.length > 0 && <button className="link-btn" onClick={() => setFlow('storyOnly')}><Volume2 size={14} /> {selected.kind === 'scenario' ? 'Read the intro' : 'Read the story'}</button>}
+                  {selected.kind === 'scenario' && <button className="link-btn" onClick={() => setFlow('setupOnly')}><ClipboardList size={14} /> Setup guide</button>}
+                </div>
+              )}
 
               {isCurrent && !finished && selected.bagChanges?.map((ch, i) => {
                 const on = c.appliedBagChanges.includes(`${selected.id}:${i}`);
@@ -187,6 +211,15 @@ function Hub({ c }: { c: Campaign }) {
           <button className="btn-secondary blood" onClick={() => setConfirmDelete(true)}><Trash2 size={16} /> Delete campaign</button>
         </div>
       </main>
+      {flow === 'prologue' && (
+        <StorySheet def={def.id} passages={prologue} heading="The Campaign Begins" continueLabel="Begin" autoPlay
+          onClose={() => { update((d) => { d.prologueShown = true; }); setFlow(null); }}
+          onContinue={() => { update((d) => { d.prologueShown = true; }); setFlow(null); }} />
+      )}
+      {flow === 'story' && <StorySheet def={def.id} passages={intro} heading="Scenario Intro" continueLabel="Continue to setup" autoPlay onClose={() => setFlow(null)} onContinue={() => setFlow('setup')} />}
+      {flow === 'storyOnly' && <StorySheet def={def.id} passages={stepStory} heading={selected?.title ?? 'Story'} onClose={() => setFlow(null)} />}
+      {flow === 'setup' && <SetupGuideSheet info={setupInfo} onClose={() => setFlow(null)} onBegin={begin} />}
+      {flow === 'setupOnly' && <SetupGuideSheet info={setupInfo} onClose={() => setFlow(null)} />}
       {confirmDelete && (
         <Dialog title="Delete this campaign?" message="The campaign log and any scenario in progress will be deleted. This can’t be undone."
           actions={[

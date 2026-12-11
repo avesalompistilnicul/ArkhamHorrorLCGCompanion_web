@@ -1,0 +1,116 @@
+{
+  "campaign": "brethren",
+  "pdf": "public/pdfs/BrethrenOfAsh.pdf",
+  "passages": [
+    {
+      "id": "prologue",
+      "step": "spreading-flames",
+      "kind": "campaign-start",
+      "title": "A Glorious Rebirth",
+      "page": 2,
+      "paragraphs": [
+        "2:4",
+        "2:5",
+        "2:6"
+      ]
+    },
+    {
+      "id": "spreading-flames-intro",
+      "step": "spreading-flames",
+      "kind": "intro",
+      "title": "Spreading Flames",
+      "page": 3,
+      "paragraphs": [
+        {
+          "ref": "3:1",
+          "strip": [
+            "Setup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-and-mirrors-intro",
+      "step": "smoke-and-mirrors",
+      "kind": "intro",
+      "title": "Smoke and Mirrors",
+      "page": 6,
+      "paragraphs": [
+        "6:1",
+        "6:2",
+        "6:3",
+        "6:4"
+      ]
+    },
+    {
+      "id": "queen-of-ash-intro-1",
+      "step": "queen-of-ash",
+      "kind": "intro",
+      "title": "Queen of Ash",
+      "label": "Intro 1",
+      "page": 11,
+      "paragraphs": [
+        {
+          "ref": "11:1",
+          "drop_prefix": "Intro 1:"
+        },
+        "11:2",
+        "11:3"
+      ]
+    },
+    {
+      "id": "queen-of-ash-intro-2",
+      "step": "queen-of-ash",
+      "kind": "intro",
+      "title": "Queen of Ash",
+      "label": "Intro 2",
+      "page": 11,
+      "when": {
+        "note": "whereabouts",
+        "recorded": true
+      },
+      "paragraphs": [
+        {
+          "ref": "11:13",
+          "drop_prefix": "Intro 2:"
+        },
+        "11:14",
+        "11:15"
+      ]
+    },
+    {
+      "id": "queen-of-ash-intro-3",
+      "step": "queen-of-ash",
+      "kind": "intro",
+      "title": "Queen of Ash",
+      "label": "Intro 3",
+      "page": 11,
+      "when": {
+        "note": "whereabouts",
+        "recorded": false
+      },
+      "paragraphs": [
+        {
+          "ref": "11:17",
+          "drop_prefix": "Intro 3:"
+        },
+        "11:18",
+        "11:19"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "step": "spreading-flames",
+      "pages": "4"
+    },
+    {
+      "step": "smoke-and-mirrors",
+      "pages": "10"
+    },
+    {
+      "step": "queen-of-ash",
+      "pages": "13,14"
+    }
+  ]
+}
