@@ -10,6 +10,9 @@ import { advance, canAdvance, currentPhase, isOver, playerOrder, startSkillTest 
 import { ActionPips, Dialog, MenuButton, NumberedList, Ornament, RoomyContext, layoutFor, useUI, useWidth } from '../ui';
 import { StepRow, type StepStatus } from './StepRow';
 import { SkillTestView } from './SkillTest';
+import { ScenarioBanner, gameScenario } from './campaign/InGame';
+import { useNav } from '../nav';
+import { House, BookOpenCheck, ScrollText as LogIcon, ShoppingBag } from 'lucide-react';
 
 export function Tracker() {
   const store = useStore();
@@ -18,7 +21,12 @@ export function Tracker() {
   const layout = layoutFor(useWidth());
   const [toast, setToast] = useState(false);
   const [resetDialog, setResetDialog] = useState(false);
+  const [restartDialog, setRestartDialog] = useState(false);
+  const nav = useNav();
   const phase = currentPhase(state);
+  const scenario = gameScenario(state);
+  const ctx = state.context;
+  const openGuide = () => scenario && ui.openRules({ document: scenario.def.guide, page: scenario.step?.setupPage ?? scenario.step?.page ?? 1 });
 
   const saveGame = () => {
     if (store.save()) {
@@ -44,10 +52,22 @@ export function Tracker() {
     <div className="screen parchment-bg">
       <header className="topbar">
         <div className="side">
-          <MenuButton label="Game menu" items={[
-            { label: 'Save Game', icon: <Save size={17} />, onSelect: saveGame },
-            { label: 'Skip Skill Test Steps', icon: <FastForward size={17} />, checked: store.skipSkillTestSteps, onSelect: () => store.setSkipSkillTestSteps(!store.skipSkillTestSteps) },
-            { label: 'Reset…', icon: <RotateCcw size={17} />, destructive: true, onSelect: () => setResetDialog(true) },
+          <MenuButton label="Game menu" items={ctx?.kind === 'campaign' ? [
+            { section: scenario?.def.title, label: 'Campaign Log', icon: <LogIcon size={17} />, onSelect: () => nav.openCampaignLog(ctx.campaignId) },
+            { section: scenario?.def.title, label: 'Campaign Guide', icon: <BookOpen size={17} />, onSelect: openGuide },
+            { section: scenario?.def.title, label: 'Record Resolution…', icon: <Flag size={17} />, onSelect: () => nav.openResolution(ctx.campaignId) },
+            { section: 'Game', label: 'Skip Skill Test Steps', icon: <FastForward size={17} />, checked: store.skipSkillTestSteps, onSelect: () => store.setSkipSkillTestSteps(!store.skipSkillTestSteps) },
+            { section: 'Game', label: 'Back to Campaign', icon: <House size={17} />, onSelect: () => store.reset(false) },
+            { section: 'Game', label: 'Restart Scenario…', icon: <RotateCcw size={17} />, destructive: true, onSelect: () => setRestartDialog(true) },
+          ] : [
+            ...(ctx?.kind === 'standalone' ? [
+              { section: scenario?.step?.title, label: 'Chaos Bag', icon: <ShoppingBag size={17} />, onSelect: nav.openStandaloneBag },
+              { section: scenario?.step?.title, label: 'Scenario Guide', icon: <BookOpen size={17} />, onSelect: openGuide },
+            ] : []),
+            { section: ctx ? 'Game' : undefined, label: 'Save Game', icon: <Save size={17} />, onSelect: saveGame },
+            { section: ctx ? 'Game' : undefined, label: 'Skip Skill Test Steps', icon: <FastForward size={17} />, checked: store.skipSkillTestSteps, onSelect: () => store.setSkipSkillTestSteps(!store.skipSkillTestSteps) },
+            { section: ctx ? 'Game' : undefined, label: 'Main Menu (keep saved game)', icon: <House size={17} />, onSelect: () => store.reset(false) },
+            { section: ctx ? 'Game' : undefined, label: 'Reset…', icon: <RotateCcw size={17} />, destructive: true, onSelect: () => setResetDialog(true) },
           ]}><Menu size={22} /></MenuButton>
         </div>
         <div className="title">
@@ -55,7 +75,9 @@ export function Tracker() {
           <div className="sub">{PHASE_TITLE[phase]} Phase</div>
         </div>
         <div className="side right">
-          <button className="icon-btn" aria-label="Save game" title="Save game" onClick={saveGame}><Save size={20} /></button>
+          {scenario
+            ? <button className="icon-btn" aria-label="Campaign guide" title="Campaign guide (PDF)" onClick={openGuide}><BookOpenCheck size={20} /></button>
+            : <button className="icon-btn" aria-label="Save game" title="Save game" onClick={saveGame}><Save size={20} /></button>}
           <MenuButton label="More" align="right" items={[
             ...playerOrder(state).map((i) => ({
               section: 'Start a skill test for…', label: state.investigators[i].name,
@@ -63,6 +85,7 @@ export function Tracker() {
             })),
             { section: 'Rules', label: 'Rulebook', icon: <Book size={17} />, onSelect: () => ui.openRules({ document: 'rulebook', page: 1 }) },
             { section: 'Rules', label: 'Arkham Grimoire', icon: <BookA size={17} />, onSelect: () => ui.openRules({ document: 'grimoire', page: 1 }) },
+            ...(scenario ? [{ section: 'Rules', label: `${scenario.def.title} Guide`, icon: <BookOpen size={17} />, onSelect: openGuide }] : []),
           ]}><CircleEllipsis size={21} /></MenuButton>
           <button className="icon-btn" aria-label="Glossary" title="Glossary" onClick={ui.openGlossary}><BookOpenText size={21} /></button>
         </div>
@@ -83,6 +106,14 @@ export function Tracker() {
           ]}
           onClose={() => setResetDialog(false)} />
       )}
+      {restartDialog && ctx?.kind === 'campaign' && (
+        <Dialog title="Restart the scenario?" message="This game is discarded and a new one starts. The campaign log is kept."
+          actions={[
+            { label: 'Restart Scenario', role: 'destructive', onSelect: () => store.start(state.investigators.map((i) => i.name), state.leadIndex, ctx) },
+            { label: 'Cancel', role: 'cancel' },
+          ]}
+          onClose={() => setRestartDialog(false)} />
+      )}
     </div>
   );
 }
@@ -95,6 +126,7 @@ function CompactLayout({ state }: { state: GameState }) {
     <>
       <div className="scroll flex1">
         <div className="stack gap16" style={{ padding: '12px 16px' }}>
+          <ScenarioBanner state={state} />
           {isOver(state) ? <GameOverPanel state={state} /> : (
             <>
               <PhaseStrip state={state} />
@@ -161,6 +193,7 @@ function Sidebar({ state, width }: { state: GameState; width: number }) {
   return (
     <aside className="sidebar scroll" style={{ width }}>
       <div className="stack gap18">
+        <ScenarioBanner state={state} />
         <div className="sidebar-heading">Round {state.round}</div>
         <PhaseStrip state={state} vertical />
         <div className="sidebar-heading">Investigators</div>
@@ -263,6 +296,8 @@ function BottomBar({ state }: { state: GameState }) {
 /** Shown after an investigator resigns. */
 function GameOverPanel({ state }: { state: GameState }) {
   const store = useStore();
+  const nav = useNav();
+  const ctx = state.context;
   return (
     <div className="framed stack gap14">
       <div className="stack gap6" style={{ alignItems: 'center', textAlign: 'center' }}>
@@ -273,12 +308,19 @@ function GameOverPanel({ state }: { state: GameState }) {
       </div>
       <div className="t-heading" style={{ fontSize: 18 }}>Check the scenario's resign conditions</div>
       <NumberedList lines={[
-        "Open the campaign guide at this scenario's resolutions.",
+        ctx?.kind === 'campaign' ? "Tap Record the Resolution, then open the guide at this scenario's resolutions." : "Open the campaign guide at this scenario's resolutions.",
         "Find the outcome for resigning. It's usually the resolution for when no resolution was reached because the investigators resigned or were defeated.",
         'Read it and follow its instructions: experience, trauma, story choices.',
         'Record the results in the Campaign Log.',
       ]} />
-      <button className="btn-primary" onClick={() => store.reset(false)}><Flame size={18} /> Start a New Game</button>
+      {ctx?.kind === 'campaign' ? (
+        <>
+          <button className="btn-primary" onClick={() => nav.openResolution(ctx.campaignId)}><Flag size={18} /> Record the Resolution</button>
+          <button className="btn-secondary" style={{ width: '100%' }} onClick={() => store.reset(false)}><ScrollText size={17} /> Back to the Campaign</button>
+        </>
+      ) : (
+        <button className="btn-primary" onClick={() => store.reset(false)}><Flame size={18} /> {ctx ? 'Main Menu' : 'Start a New Game'}</button>
+      )}
       <button className="btn-secondary" style={{ width: '100%' }} disabled={!store.canUndo} onClick={store.undo}><Undo2 size={17} /> Undo Resign</button>
     </div>
   );

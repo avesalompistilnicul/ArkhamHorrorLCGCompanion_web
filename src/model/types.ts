@@ -1,3 +1,4 @@
+import type { GameContext } from './campaign';
 // Core game types, ported from the iPad app's GameState.swift and SkillTest.swift.
 
 export type Phase = 'mythos' | 'investigation' | 'enemy' | 'upkeep';
@@ -172,4 +173,6 @@ export interface GameState {
   log: LogEntry[];
   /** Name of the investigator who resigned, ending the game. */
   resignedBy: string | null;
+  /** The campaign or standalone scenario this game belongs to; absent in free play. */
+  context?: GameContext;
 }

@@ -6,9 +6,11 @@ import {
   tokenNeedsLookup, stIndex,
 } from './types';
 import { uid } from './uid';
+import type { GameContext } from './campaign';
 
-export function newGame(names: string[], leadIndex: number): GameState {
+export function newGame(names: string[], leadIndex: number, context?: GameContext): GameState {
   return {
+    ...(context ? { context } : {}),
     investigators: names.map((name): Investigator => ({ id: uid(), name, hasTakenTurn: false, isEngaged: false })),
     leadIndex,
     round: 1,
@@ -235,5 +237,6 @@ export function migrate(raw: unknown): GameState | null {
     skillTest: s.skillTest ?? null,
     log: s.log ?? [],
     resignedBy: s.resignedBy ?? null,
+    ...(s.context ? { context: s.context } : {}),
   };
 }

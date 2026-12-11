@@ -40,7 +40,7 @@ export function RulesViewer({ target, onClose }: { target: RulesTarget; onClose:
       <div style={{ padding: '8px 16px', background: 'var(--parchment-deep)' }}>
         <div className="segmented" role="tablist">
           {(Object.keys(DOCS) as RulesDocument[]).map((id) => (
-            <button key={id} role="tab" aria-selected={id === docId} className={id === docId ? 'on' : ''} onClick={() => switchDoc(id)}>{DOCS[id].title}</button>
+            <button key={id} role="tab" aria-selected={id === docId} className={id === docId ? 'on' : ''} onClick={() => switchDoc(id)}>{DOCS[id].short}</button>
           ))}
         </div>
       </div>

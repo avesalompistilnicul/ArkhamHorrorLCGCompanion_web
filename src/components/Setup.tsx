@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BookMarked, BookOpenText, Crown, Flame, Info, LibraryBig } from 'lucide-react';
+import { BookMarked, BookOpenText, ChevronLeft, Crown, Flame, Info, LibraryBig } from 'lucide-react';
+import { useNav } from '../nav';
 import { useStore } from '../store';
 import { Ornament, useUI } from '../ui';
 
@@ -9,6 +10,7 @@ const SUPPORTED = new Set([2]);
 export function Setup() {
   const store = useStore();
   const ui = useUI();
+  const nav = useNav();
   const [count, setCount] = useState(2);
   const [names, setNames] = useState(['', '', '', '']);
   const [lead, setLead] = useState(0);
@@ -21,6 +23,7 @@ export function Setup() {
   return (
     <div className="screen parchment-bg">
       <header className="topbar" style={{ background: 'transparent', color: 'var(--frame)' }}>
+        <button className="icon-btn" style={{ color: 'var(--teal)' }} onClick={() => nav.go({ name: 'menu' })}><ChevronLeft size={22} /> Menu</button>
         <div className="spacer" />
         <button className="icon-btn" style={{ color: 'var(--teal)' }} aria-label="Rules" onClick={() => ui.openRules()}><LibraryBig size={22} /></button>
         <button className="icon-btn" style={{ color: 'var(--teal)' }} aria-label="Glossary" onClick={ui.openGlossary}><BookOpenText size={22} /></button>
@@ -29,7 +32,7 @@ export function Setup() {
         <div className="center-col stack gap22" style={{ maxWidth: 640, padding: '20px 20px 40px' }}>
           <div className="setup-header">
             <div className="t-title" style={{ fontSize: 32, letterSpacing: 2, color: 'var(--teal)' }}>ARKHAM HORROR</div>
-            <div className="t-heading italic" style={{ fontSize: 17, color: 'var(--frame)', marginTop: 6 }}>The Card Game · Gameplay Aid</div>
+            <div className="t-heading italic" style={{ fontSize: 17, color: 'var(--frame)', marginTop: 6 }}>Quick Game · Round Tracker</div>
             <div style={{ padding: '8px 40px 0' }}><Ornament /></div>
           </div>
 

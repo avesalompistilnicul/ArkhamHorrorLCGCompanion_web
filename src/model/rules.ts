@@ -1,19 +1,36 @@
-export type RulesDocument = 'rulebook' | 'grimoire';
+export type RulesDocument = 'rulebook' | 'grimoire' | 'brethren' | 'children';
 
 export interface RulesTarget { document: RulesDocument; page: number }
 
-export const DOCS: Record<RulesDocument, { title: string; url: string; bookmarks: [string, number][] }> = {
+export const DOCS: Record<RulesDocument, { title: string; short: string; url: string; bookmarks: [string, number][] }> = {
   rulebook: {
     title: 'Rulebook',
+    short: 'Rulebook',
     url: 'pdfs/Rulebook.pdf',
     bookmarks: [['Contents', 2], ['Fundamental Concepts', 4], ['Investigation Phase', 11], ['Actions', 12],
       ['Skill Tests', 15], ['Enemy & Upkeep', 17], ['Mythos Phase', 18], ['Glossary', 38], ['Quick Reference', 48]],
   },
   grimoire: {
     title: 'Arkham Grimoire',
+    short: 'Grimoire',
     url: 'pdfs/Grimoire.pdf',
     bookmarks: [['Contents', 2], ['Glossary', 3], ['Timing: Mythos', 27], ['Timing: Investigation', 28],
       ['Timing: Enemy & Upkeep', 29], ['Skill Test Timing', 30], ['Initiation & Setup', 31], ['Quick Reference', 47]],
+  },
+  brethren: {
+    title: 'Brethren of Ash',
+    short: 'Brethren',
+    url: 'pdfs/BrethrenOfAsh.pdf',
+    bookmarks: [['Campaign Setup', 2], ['I: Spreading Flames', 3], ['I: Resolutions', 4], ['Experience & Trauma', 5], ['II: Smoke and Mirrors', 6],
+      ['II: Resolutions', 10], ['III: Queen of Ash', 11], ['III: Resolutions', 13], ['Campaign Log', 15]],
+  },
+  children: {
+    title: 'Children of Blood',
+    short: 'Children',
+    url: 'pdfs/ChildrenOfBlood.pdf',
+    bookmarks: [['Blood Tokens', 3], ['Campaign Setup', 5], ['Prologue', 6], ['I: River of Blood', 7], ['I: Resolutions', 10],
+      ['II: New Horizons', 12], ['II: Standalone', 15], ['II: Resolutions', 16], ['Interlude', 18], ['III: Blood Money', 21],
+      ['III: Standalone', 24], ['III: Resolutions', 29], ['Epilogue', 31], ['Campaign Log', 34]],
   },
 };
 

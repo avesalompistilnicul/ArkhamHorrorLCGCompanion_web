@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { GameState } from './model/types';
+import type { GameContext } from './model/campaign';
 import { migrate, newGame } from './model/engine';
 
 const SAVE_KEY = 'arkham-aid-save';
 const SKIP_KEY = 'arkham-aid-skip-skill-test-steps';
 const MAX_HISTORY = 200;
 
-function readSave(): GameState | null {
+export function readSave(): GameState | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     return raw ? migrate(JSON.parse(raw)) : null;
@@ -24,7 +25,9 @@ export interface Store {
   setWalkThroughCurrentTest: (v: boolean) => void;
   skipSkillTestSteps: boolean;
   setSkipSkillTestSteps: (v: boolean) => void;
-  start: (names: string[], leadIndex: number) => void;
+  start: (names: string[], leadIndex: number, context?: GameContext) => void;
+  /** Opens a game kept elsewhere (a campaign's scenario in progress). */
+  resume: (game: GameState) => void;
   /** Applies a change to a copy of the state, keeping the previous state so it can be undone. */
   mutate: (change: (s: GameState) => void) => void;
   undo: () => void;
@@ -76,9 +79,15 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
       localStorage.setItem(SKIP_KEY, v ? '1' : '0');
       setSkip(v);
     },
-    start: (names, leadIndex) => {
+    start: (names, leadIndex, context) => {
       setHistory([]);
-      setState(newGame(names, leadIndex));
+      setWalkThroughCurrentTest(false);
+      setState(newGame(names, leadIndex, context));
+    },
+    resume: (game) => {
+      setHistory([]);
+      setWalkThroughCurrentTest(false);
+      setState(migrate(structuredClone(game)));
     },
     mutate,
     undo: () => {
@@ -91,6 +100,8 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
     },
     save: () => {
       if (!state) return false;
+      // Campaign games are saved in their campaign on every change.
+      if (state.context?.kind === 'campaign') return true;
       try {
         localStorage.setItem(SAVE_KEY, JSON.stringify(state));
         setHasSavedGame(true);
