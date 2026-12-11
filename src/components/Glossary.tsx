@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronRight, ChevronUp, Search, Sparkles } from 'lucide-react';
 import { GLOSSARY, type GlossaryEntry, summariesForHeading, summariesWithoutOfficialEntry } from '../model/glossary';
 import { entryText, isKeyword, type OfficialEntry } from '../model/officialGlossary';
-import { Sheet, useUI } from '../ui';
+import { Rich, Sheet, useUI } from '../ui';
 
 type Filter = 'All' | 'Keywords' | 'Terms';
 /** Entries longer than this many paragraphs start collapsed. */
@@ -106,7 +106,7 @@ function EntryCard({ entry, searching }: { entry: OfficialEntry; searching: bool
         <details className="disclosure">
           <summary className="t-caption" style={{ color: 'var(--frame)' }}><Sparkles size={13} /> Quick summary <ChevronRight size={14} className="chev" /></summary>
           <div className="stack gap6" style={{ paddingTop: 4 }}>
-            {summaries.map((s) => <div key={s.term} style={{ fontSize: 14 }}>{summaries.length > 1 && <b>{s.term}: </b>}{s.text}</div>)}
+            {summaries.map((s) => <div key={s.term} style={{ fontSize: 14 }}>{summaries.length > 1 && <b><Rich text={s.term} />: </b>}<Rich text={s.text} /></div>)}
           </div>
         </details>
       )}
@@ -122,8 +122,8 @@ function SummaryCard({ entry, official }: { entry: GlossaryEntry; official: bool
   const ui = useUI();
   return (
     <article className="framed soft-frame stack gap6" style={{ borderColor: 'rgba(30,58,48,0.5)' }}>
-      <h3 className="entry-heading" style={{ margin: 0 }}>{entry.term}</h3>
-      <p className="entry-p">{entry.text}</p>
+      <h3 className="entry-heading" style={{ margin: 0 }}><Rich text={entry.term} /></h3>
+      <p className="entry-p"><Rich text={entry.text} /></p>
       <div className="t-caption soft" style={{ fontSize: 11 }}>{official ? 'Summary · not a separate entry in the Grimoire glossary' : 'Summary'}</div>
       {entry.page != null && (
         <button className="link-btn frame" onClick={() => ui.openRules({ document: 'grimoire', page: entry.page! })}><BookOpen size={14} /> Grimoire p. {entry.page}</button>

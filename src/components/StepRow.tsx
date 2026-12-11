@@ -6,7 +6,7 @@ import { STEP_INFO, windowLines } from '../model/stepInfo';
 import {
   activeInvestigator, beginTurn, cursorInvestigatorIndex, investigatorsWaitingForTurn, playerOrder, record, startSkillTest,
 } from '../model/engine';
-import { BulletList, NumberedList, useUI } from '../ui';
+import { BulletList, NumberedList, Rich, useUI } from '../ui';
 import { ActionPanel } from './ActionPanel';
 
 export type StepStatus = 'done' | 'current' | 'upcoming';
@@ -25,7 +25,7 @@ export const StepRow = forwardRef<HTMLDivElement, { step: StepID; status: StepSt
           <span className="badge" style={pw ? { fontSize: 13 } : undefined}>{info.code}</span>
           <div className="stack gap4 flex1" style={{ gap: 2 }}>
             <span className="step-title">{info.title}</span>
-            {sub && <span className="step-sub">{sub}</span>}
+            {sub && <span className="step-sub"><Rich text={sub} /></span>}
           </div>
           {status === 'done' && <Check size={15} strokeWidth={3} className="check" />}
         </div>

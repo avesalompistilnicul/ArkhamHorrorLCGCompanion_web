@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Minus, Plus, Sparkle } from 'lucide-react';
+import { ArrowRight, Minus, Plus, RotateCcw, Sparkle, Zap } from 'lucide-react';
 import { SKILL_ICON, type Skill } from './model/types';
 import type { RulesTarget } from './model/rules';
 
@@ -31,6 +31,20 @@ export const layoutFor = (w: number): TrackerLayout => (w >= 1050 ? 'wide' : w >
 
 // ---------- Small pieces ----------
 
+const SYMBOLS: Record<string, (size: number) => ReactNode> = {
+  '⚡': (s) => <Zap size={s} fill="currentColor" strokeWidth={1.5} aria-label="free" />,
+  '➡': (s) => <ArrowRight size={s} strokeWidth={3} aria-label="action" />,
+  '⟲': (s) => <RotateCcw size={s} strokeWidth={2.75} aria-label="reaction" />,
+};
+
+/** Text with the game's ⚡ / ➡ / ⟲ symbols drawn as icons in the text colour (the emoji are
+ *  pale yellow and hard to see on parchment). */
+export function Rich({ text, size = '1.1em' }: { text: string; size?: number | string }) {
+  const parts = text.split(/([⚡➡⟲])\uFE0F?/u);
+  if (parts.length === 1) return <>{text}</>;
+  return <>{parts.map((p, i) => (i % 2 ? <span key={i} style={{ display: 'inline-flex', verticalAlign: '-0.15em', margin: '0 1px' }}>{SYMBOLS[p](size as number)}</span> : p))}</>;
+}
+
 /** One of the game's glyphs (template PNG), tinted with the current text colour. */
 export function Glyph({ name, size = 18, style }: { name: string; size?: number; style?: CSSProperties }) {
   const url = `url(img/${name}.png)`;
@@ -51,7 +65,7 @@ export function BulletList({ lines }: { lines: string[] }) {
   return (
     <div className="bullets">
       {lines.map((l, i) => (
-        <div className="li" key={i}><span className="mark">◆</span><span>{l}</span></div>
+        <div className="li" key={i}><span className="mark">◆</span><span><Rich text={l} /></span></div>
       ))}
     </div>
   );
@@ -61,7 +75,7 @@ export function NumberedList({ lines }: { lines: string[] }) {
   return (
     <div className="bullets">
       {lines.map((l, i) => (
-        <div className="li" key={i}><span className="num">{i + 1}.</span><span>{l}</span></div>
+        <div className="li" key={i}><span className="num">{i + 1}.</span><span><Rich text={l} /></span></div>
       ))}
     </div>
   );

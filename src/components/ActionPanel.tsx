@@ -5,7 +5,7 @@ import {
 import { useGame, useStore } from '../store';
 import { ACTIONS, ACTION_SUMMARY, ACTION_TITLE, type ActionKind, SKILL_TITLE, provokesAoO, testedSkill } from '../model/types';
 import { gainAction, resign, takeAction } from '../model/engine';
-import { ActionPips, Dialog, SkillIcon, useRoomy } from '../ui';
+import { ActionPips, Dialog, Rich, SkillIcon, useRoomy } from '../ui';
 
 const ICON: Partial<Record<ActionKind, typeof Hand>> = {
   move: Footprints, draw: Layers, resource: CircleDollarSign, play: Hand, activate: ArrowRightCircle,
@@ -69,7 +69,7 @@ export function ActionPanel() {
               <span className="stack flex1" style={{ minWidth: 0, gap: roomy ? 3 : 0 }}>
                 <span className="a-title">{ACTION_TITLE[a]}</span>
                 {skill && <span className="a-sub">{SKILL_TITLE[skill]} test</span>}
-                {roomy && <span className="a-sum">{ACTION_SUMMARY[a]}</span>}
+                {roomy && <span className="a-sum"><Rich text={ACTION_SUMMARY[a]} /></span>}
               </span>
               {aoo && <AlertTriangle size={roomy ? 16 : 12} className="aot" fill="currentColor" stroke="var(--parchment)" />}
             </button>
@@ -79,11 +79,11 @@ export function ActionPanel() {
 
       {showHelp && (
         <div className="stack gap6" style={{ padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.15)', fontSize: 13 }}>
-          {ACTIONS.map((a) => <div key={a}><b>{ACTION_TITLE[a]}: </b>{ACTION_SUMMARY[a]}</div>)}
+          {ACTIONS.map((a) => <div key={a}><b>{ACTION_TITLE[a]}: </b><Rich text={ACTION_SUMMARY[a]} /></div>)}
         </div>
       )}
 
-      <div className="t-caption" style={{ opacity: 0.85 }}>Fast cards and ⚡ abilities don't cost an action. Use them in the player window above.</div>
+      <div className="t-caption" style={{ opacity: 0.85 }}>Fast cards and <Rich text="⚡" /> abilities don't cost an action. Use them in the player window above.</div>
 
       {pending && (
         <Dialog title="Attack of Opportunity"
