@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, BookOpenText, ChevronRight, ChevronsRight, CircleEllipsis, Crown, DoorOpen, Flag, Flame, Link2, Menu, RotateCcw,
-  Save, ScrollText, SealCheck, Undo2, Unlink2, FastForward, Book, BookA, Layers,
+  Save, ScrollText, SealCheck, Undo2, Unlink2, FastForward, Book, BookA,
 } from './icons';
 import { useGame, useStore } from '../store';
 import { PHASES, PHASE_CHART, PHASE_NUMERAL, PHASE_TITLE, type GameState, type StepID } from '../model/types';
@@ -64,7 +64,6 @@ export function Tracker() {
             { section: 'Rules', label: 'Rulebook', icon: <Book size={17} />, onSelect: () => ui.openRules({ document: 'rulebook', page: 1 }) },
             { section: 'Rules', label: 'Arkham Grimoire', icon: <BookA size={17} />, onSelect: () => ui.openRules({ document: 'grimoire', page: 1 }) },
           ]}><CircleEllipsis size={21} /></MenuButton>
-          <button className="icon-btn" aria-label="Player cards (experimental)" title="Player cards (experimental)" onClick={ui.openCards}><Layers size={21} /></button>
           <button className="icon-btn" aria-label="Glossary" title="Glossary" onClick={ui.openGlossary}><BookOpenText size={21} /></button>
         </div>
       </header>
