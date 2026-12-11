@@ -32,9 +32,11 @@ npm run preview    # serve the build
 
 During development you can open the app straight into a state, like the iPad app's debug launch arguments: `?demo=i21` (a two-player game at step 2.2.1), `?demo=st3` (a skill test at ST.3, add `&fight`, `&evade` or `&notoken`), `?demo=resigned`, `&extra` (4 actions), or `?glossary`.
 
-## Publish on GitHub Pages
+## Live site
 
-The build uses relative paths, so it works from any folder. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**, then run **Deploy to GitHub Pages** from the **Actions** tab.
+https://avesalompistilnicul.github.io/ArkhamHorrorLCGCompanion_web/
+
+Every push to `main` redeploys it through the **Deploy to GitHub Pages** workflow. The build uses relative paths, so it also works from any other folder.
 
 ## Project layout
 
