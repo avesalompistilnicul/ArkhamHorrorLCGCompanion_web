@@ -374,6 +374,37 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+/* ---------- Cards (ArkhamDB) ---------- */
+.row.wrap { flex-wrap: wrap; }
+.pack-select {
+  width: 100%; font-size: 16px; padding: 9px 10px; border-radius: 9px; font-family: inherit;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(30, 58, 48, 0.4); color: var(--ink);
+}
+.card-list { display: flex; flex-direction: column; border: 1px solid rgba(30, 58, 48, 0.3); border-radius: 10px; overflow: hidden; }
+.card-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.35); border: none; border-top: 1px solid rgba(30, 58, 48, 0.15); color: var(--ink); font-family: inherit;
+}
+.card-list .card-row:first-child { border-top: none; }
+.card-row:hover { background: rgba(46, 107, 100, 0.1); }
+.card-row .cr-name { font-size: 16px; font-weight: 600; }
+.card-row .cr-cost {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--frame); color: var(--parchment); font-weight: 700; font-size: 14px;
+}
+.faction-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.xp { color: var(--gold); letter-spacing: 1px; font-size: 14px; }
+.card-detail { padding: 16px; display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; }
+.card-images { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.card-images img { max-width: min(300px, 100%); height: auto; border-radius: 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); background: var(--parchment-deep); }
+.card-images img.wide { max-width: min(420px, 100%); }
+.text-icon { display: inline-flex; vertical-align: -0.15em; margin: 0 1px; }
+.text-icon-word { font-variant: small-caps; }
+.experimental-note {
+  display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 9px; font-size: 13px;
+  background: rgba(168, 135, 58, 0.15); border: 1px dashed var(--gold); color: var(--ink);
+}
+
 /* Glossary list: headings only, an entry opens when tapped. */
 .g-row { border-radius: 10px; border: 1px solid rgba(30, 58, 48, 0.45); background: rgba(237, 228, 207, 0.85); overflow: hidden; }
 .g-row.open { border: 2px solid var(--frame); }
