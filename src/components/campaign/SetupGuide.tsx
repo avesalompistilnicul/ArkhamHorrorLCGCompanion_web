@@ -1,7 +1,7 @@
 // Setup, step by step, in two phases:
 //  1. Player setup: the investigators' part of the game setup (Rulebook p. 20, Grimoire p. 31),
 //     filled in with this game's investigators, trauma and lead.
-//  2. Scenario setup: chaos bag and token pool, then the scenario's own setup exactly as the
+//  2. Scenario setup: chaos bag and token pool (difficulty comes from the game's start), then the scenario's own setup exactly as the
 //     campaign guide prints it (with the guide's encounter-set icons), then agenda, act and the
 //     scenario reference card.
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
@@ -109,17 +109,13 @@ export function setupPhases(info: SetupInfo, variant: string | null, setVariant:
 
   // ---------- Phase 2: scenario ----------
   const scenario: Step[] = [];
+  // Difficulty is chosen when the campaign or standalone game starts, so it is not asked again here.
   if (info.campaignSetup && def) {
-    scenario.push({
-      key: 's-diff', title: <>Difficulty: {info.difficulty ? DIFFICULTY_TITLE[info.difficulty] : 'choose one'}</>,
-      body: info.difficulty ? <>“{def.difficultyHints[info.difficulty]}”</> : undefined,
-      link: [{ doc: def.guide, page: def.setupPage, label: `Campaign setup p. ${def.setupPage}` }],
-    });
     if (def.usesBloodTokens) scenario.push({ key: 's-blood', title: 'Blood tokens', body: <>Children of Blood adds blood tokens to the chaos bag. Keep the blood tokens near the bag.</>, link: [{ doc: def.guide, page: 3, label: 'Blood tokens p. 3' }] });
   }
   const bagNote = info.campaignPlay && !info.campaignSetup
     ? 'Use the chaos bag as it was at the end of the previous scenario:'
-    : info.standalone ? 'Put in the standalone chaos bag:' : def ? 'Put in the campaign chaos bag for your difficulty:' : 'Put in the chaos tokens the campaign setup lists for your difficulty. Return the others to the box.';
+    : info.standalone ? 'Put in the standalone chaos bag:' : def ? `Put in the campaign chaos bag for ${info.difficulty ? `${DIFFICULTY_TITLE[info.difficulty]} difficulty` : 'your difficulty'}:` : 'Put in the chaos tokens the campaign setup lists for your difficulty. Return the others to the box.';
   scenario.push(
     { key: 's-pool', title: 'Make the token pool', body: <>Damage, horror, clue/doom, resource and connector tokens within reach of everyone.</> },
     { key: 's-bag', title: <>Fill the chaos bag{info.bag ? ` · ${bagSize(info.bag)} tokens` : ''}</>, body: <div className="stack gap8"><span>{bagNote}</span>{info.bag && <BagView bag={info.bag} size={26} />}</div> },
