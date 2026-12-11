@@ -48,6 +48,10 @@ export function MainMenu() {
               <span className="mt-icon" style={{ background: 'var(--gold)' }}><Search size={22} /></span>
               <span className="flex1"><div className="mt-title">New one-shot scenario</div><div className="mt-sub">Scenarios made to be played on their own: {CAMPAIGNS.filter((c) => c.oneShot).map((c) => c.title).join(', ')}.</div></span>
             </button>
+            <button className="menu-tile" onClick={() => nav.go({ name: 'quick' })}>
+              <span className="mt-icon" style={{ background: 'var(--frame-light)' }}><Timer size={22} /></span>
+              <span className="flex1"><div className="mt-title">Quick game</div><div className="mt-sub">Just the round tracker and skill tests.</div></span>
+            </button>
           </section>
 
           {saved && (
@@ -63,7 +67,6 @@ export function MainMenu() {
               {finished.map((c) => <CampaignTile key={c.id} c={c} onOpen={() => nav.go({ name: 'hub', id: c.id })} />)}
             </section>
           )}
-          <button className="link-btn" style={{ alignSelf: 'center' }} onClick={() => nav.go({ name: 'quick' })}><Timer size={14} /> Quick game: just the round tracker</button>
         </div>
       </main>
     </div>
