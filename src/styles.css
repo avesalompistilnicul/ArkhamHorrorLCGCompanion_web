@@ -373,3 +373,13 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Glossary list: headings only, an entry opens when tapped. */
+.g-row { border-radius: 10px; border: 1px solid rgba(30, 58, 48, 0.45); background: rgba(237, 228, 207, 0.85); overflow: hidden; }
+.g-row.open { border: 2px solid var(--frame); }
+.g-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 48px; background: none; border: none; text-align: left; }
+.g-head:hover { background: rgba(46, 107, 100, 0.08); }
+.g-head .entry-heading { font-size: 16px; }
+.g-chev { color: var(--frame); flex-shrink: 0; transition: transform .15s; }
+.g-row.open .g-chev { transform: rotate(90deg); }
+.g-body { padding: 0 14px 14px; border-top: 1px solid rgba(30, 58, 48, 0.2); padding-top: 12px; }
