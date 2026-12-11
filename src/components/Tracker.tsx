@@ -16,7 +16,7 @@ import { StorySheet } from './campaign/Story';
 import { storyFor } from '../model/story';
 import { useCampaigns } from '../campaignStore';
 import { useNav } from '../nav';
-import { House, BookOpenCheck, ClipboardList, ScrollText as LogIcon, ShoppingBag, Volume2 } from 'lucide-react';
+import { House, Trash2, BookOpenCheck, ClipboardList, ScrollText as LogIcon, ShoppingBag, Volume2 } from 'lucide-react';
 
 export function Tracker() {
   const store = useStore();
@@ -26,6 +26,7 @@ export function Tracker() {
   const [toast, setToast] = useState(false);
   const [resetDialog, setResetDialog] = useState(false);
   const [restartDialog, setRestartDialog] = useState(false);
+  const [abandonDialog, setAbandonDialog] = useState(false);
   const nav = useNav();
   const phase = currentPhase(state);
   const scenario = gameScenario(state);
@@ -76,6 +77,7 @@ export function Tracker() {
             { section: 'Game', label: 'Skip Skill Test Steps', icon: <FastForward size={17} />, checked: store.skipSkillTestSteps, onSelect: () => store.setSkipSkillTestSteps(!store.skipSkillTestSteps) },
             { section: 'Game', label: 'Back to Campaign', icon: <House size={17} />, onSelect: () => store.reset(false) },
             { section: 'Game', label: 'Restart Scenario…', icon: <RotateCcw size={17} />, destructive: true, onSelect: () => setRestartDialog(true) },
+            { section: 'Game', label: 'Abandon Campaign…', icon: <Trash2 size={17} />, destructive: true, onSelect: () => setAbandonDialog(true) },
           ] : [
             ...(ctx?.kind === 'standalone' ? [
               { section: scenario?.step?.title, label: 'Chaos Bag', icon: <ShoppingBag size={17} />, onSelect: nav.openStandaloneBag },
@@ -128,6 +130,14 @@ export function Tracker() {
       )}
       {sheet === 'setup' && <SetupGuideSheet info={setupInfo} onClose={() => setSheet(null)} />}
       {sheet === 'story' && scenario && <StorySheet def={scenario.def.id} passages={intro} heading="Scenario Intro" onClose={() => setSheet(null)} />}
+      {abandonDialog && ctx?.kind === 'campaign' && (
+        <Dialog title="Abandon this campaign?" message="The campaign log and the scenario in progress will be deleted. This can’t be undone."
+          actions={[
+            { label: 'Abandon Campaign', role: 'destructive', onSelect: () => { const id = ctx.campaignId; nav.go({ name: 'menu' }); store.reset(false); campaigns.remove(id); } },
+            { label: 'Cancel', role: 'cancel' },
+          ]}
+          onClose={() => setAbandonDialog(false)} />
+      )}
       {restartDialog && ctx?.kind === 'campaign' && (
         <Dialog title="Restart the scenario?" message="This game is discarded and a new one starts. The campaign log is kept."
           actions={[

@@ -61,7 +61,7 @@ function Root() {
   else if (screen.name === 'newCampaign') page = <NewGame key="c" mode="campaign" />;
   else if (screen.name === 'standalone') page = <NewGame key="s" mode="standalone" />;
   else if (screen.name === 'oneShot') page = <NewGame key="o" mode="oneShot" />;
-  else if (screen.name === 'hub') page = <CampaignHub id={screen.id} />;
+  else if (screen.name === 'hub' && campaigns.get(screen.id)) page = <CampaignHub id={screen.id} />;  // an abandoned campaign falls back to the menu
   else page = <MainMenu />;
 
   return (

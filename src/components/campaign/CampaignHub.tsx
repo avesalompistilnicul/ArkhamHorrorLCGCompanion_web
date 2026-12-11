@@ -208,7 +208,7 @@ function Hub({ c }: { c: Campaign }) {
           </section>
 
           <div style={{ padding: '0 60px' }}><Ornament /></div>
-          <button className="btn-secondary blood" onClick={() => setConfirmDelete(true)}><Trash2 size={16} /> Delete campaign</button>
+          <button className="btn-secondary blood" onClick={() => setConfirmDelete(true)}><Trash2 size={16} /> Abandon campaign</button>
         </div>
       </main>
       {flow === 'prologue' && (
@@ -221,9 +221,9 @@ function Hub({ c }: { c: Campaign }) {
       {flow === 'setup' && <SetupGuideSheet info={setupInfo} onClose={() => setFlow(null)} onBegin={begin} />}
       {flow === 'setupOnly' && <SetupGuideSheet info={setupInfo} onClose={() => setFlow(null)} />}
       {confirmDelete && (
-        <Dialog title="Delete this campaign?" message="The campaign log and any scenario in progress will be deleted. This can’t be undone."
+        <Dialog title="Abandon this campaign?" message="The campaign log and any scenario in progress will be deleted. This can’t be undone."
           actions={[
-            { label: 'Delete Campaign', role: 'destructive', onSelect: () => { nav.go({ name: 'menu' }); campaigns.remove(c.id); } },
+            { label: 'Abandon Campaign', role: 'destructive', onSelect: () => { nav.go({ name: 'menu' }); campaigns.remove(c.id); } },
             { label: 'Cancel', role: 'cancel' },
           ]} onClose={() => setConfirmDelete(false)} />
       )}
