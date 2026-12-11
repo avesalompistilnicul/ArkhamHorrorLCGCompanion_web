@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookMarked, BookOpenText, Crown, Flame, Info, LibraryBig } from 'lucide-react';
+import { BookMarked, BookOpenText, Crown, Flame, Info, Layers, LibraryBig } from 'lucide-react';
 import { useStore } from '../store';
 import { Ornament, useUI } from '../ui';
 
@@ -23,6 +23,7 @@ export function Setup() {
       <header className="topbar" style={{ background: 'transparent', color: 'var(--frame)' }}>
         <div className="spacer" />
         <button className="icon-btn" style={{ color: 'var(--teal)' }} aria-label="Rules" onClick={() => ui.openRules()}><LibraryBig size={22} /></button>
+        <button className="icon-btn" style={{ color: 'var(--teal)' }} aria-label="Player cards (experimental)" title="Player cards (experimental)" onClick={ui.openCards}><Layers size={22} /></button>
         <button className="icon-btn" style={{ color: 'var(--teal)' }} aria-label="Glossary" onClick={ui.openGlossary}><BookOpenText size={22} /></button>
       </header>
       <main className="scroll flex1">
