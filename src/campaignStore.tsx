@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { migrateCampaigns, type Campaign } from './model/campaign';
+import { STORAGE_KEYS } from './model/backup';
 
-const KEY = 'arkham-aid-campaigns';
+const KEY = STORAGE_KEYS.campaigns;
 
 function read(): Campaign[] {
   try {
