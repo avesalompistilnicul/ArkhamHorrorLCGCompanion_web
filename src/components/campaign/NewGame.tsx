@@ -11,6 +11,7 @@ import { BagView, GuideLink } from './common';
 import { storyFor } from '../../model/story';
 import { StorySheet } from './Story';
 import { SetupGuideSheet } from './SetupGuide';
+import { CAMPAIGN_ART } from '../../art';
 
 const OTHER = '__other';
 /** The round tracker handles two investigators for now. */
@@ -81,6 +82,7 @@ export function NewGame({ mode: kind }: { mode: 'campaign' | 'standalone' | 'one
                     <div className="c-title">{c.title}</div>
                     <div className="c-sub">{c.box} · {c.blurb}</div>
                   </span>
+                  <img className="choice-art" src={CAMPAIGN_ART[c.id]} alt="" />
                 </button>
               ))}
               {def && <div><GuideLink def={def.id} page={def.setupPage}>Read the campaign setup (p. {def.setupPage})</GuideLink></div>}

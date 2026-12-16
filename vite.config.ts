@@ -24,7 +24,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,jpg,svg,mjs,wasm}'],
+        globPatterns: ['**/*.{js,css,html,png,jpg,webp,svg,mjs,wasm}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // The rules PDFs are large: cache them when first opened, so they keep working offline.
         runtimeCaching: [{

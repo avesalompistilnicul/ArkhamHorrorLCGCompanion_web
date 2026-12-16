@@ -33,6 +33,7 @@ input { font-family: inherit; }
   background:
     linear-gradient(to bottom, rgba(30, 58, 48, 0.10), transparent 50%, rgba(30, 58, 48, 0.12)),
     radial-gradient(ellipse at center, transparent 30%, rgba(220, 207, 175, 0.9) 100%),
+    url('./assets/art/paper.jpg') center / cover,
     var(--parchment);
   background-attachment: fixed;
 }
@@ -495,3 +496,37 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 .choice-btn { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid rgba(30, 58, 48, 0.35); background: rgba(255, 255, 255, 0.3); color: var(--ink); font-size: 15px; }
 .choice-btn.on { border-color: var(--teal); background: rgba(205, 220, 210, 0.7); }
 .setup-step-title.long { font-size: 17px; font-weight: 600; line-height: 1.4; }
+
+/* ---------- Rulebook artwork (src/art.ts) ---------- */
+.title-banner {
+  position: relative; border-radius: 12px; overflow: hidden; text-align: center;
+  border: 3px solid var(--frame); background: var(--frame); color: var(--parchment);
+  box-shadow: 0 6px 18px rgba(30, 58, 48, 0.25);
+}
+.title-banner::after { content: ''; position: absolute; inset: 6px; border-radius: 8px; border: 1px solid rgba(168, 135, 58, 0.55); pointer-events: none; }
+.title-banner img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: center 40%; }
+.title-banner .tb-text {
+  position: relative; margin-top: -64px; padding: 36px 12px 16px;
+  background: linear-gradient(to bottom, transparent, rgba(30, 58, 48, 0.85) 45%, var(--frame));
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.title-banner .tb-text .t-heading { color: var(--gold); }
+.menu-tile.with-art { position: relative; overflow: hidden; }
+.menu-tile.with-art > :not(.mt-art) { position: relative; }
+.menu-tile .mt-art {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 46%;
+  background-size: cover; background-position: center; opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.55) 45%, #000);
+  mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.55) 45%, #000);
+}
+/* Keep the words readable where they run over a picture. */
+.menu-tile.with-art .mt-title, .menu-tile.with-art .mt-sub { text-shadow: 0 0 6px rgba(237, 228, 207, 0.95), 0 0 2px rgba(237, 228, 207, 0.95); }
+.menu-tile.with-art .flex1 { padding-right: 24%; }
+.campaign-banner {
+  height: 150px; background-size: cover; background-position: center var(--focus, 50%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.choice-art { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; align-self: center; border: 1px solid rgba(30, 58, 48, 0.4); }
+@media (min-width: 700px) { .campaign-banner { height: 200px; } }
