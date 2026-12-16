@@ -4,6 +4,7 @@ import { useCampaigns } from '../../campaignStore';
 import { useNav } from '../../nav';
 import { Ornament, useUI } from '../../ui';
 import { CAMPAIGNS, campaignDef, DIFFICULTY_TITLE } from '../../model/campaigns';
+import { BackupSection } from './Backup';
 import { currentStep, investigatorLabel, isFinished, type Campaign } from '../../model/campaign';
 
 export function MainMenu() {
@@ -67,6 +68,8 @@ export function MainMenu() {
               {finished.map((c) => <CampaignTile key={c.id} c={c} onOpen={() => nav.go({ name: 'hub', id: c.id })} />)}
             </section>
           )}
+
+          <BackupSection />
         </div>
       </main>
     </div>

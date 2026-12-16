@@ -2,9 +2,10 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 import type { GameState } from './model/types';
 import type { GameContext } from './model/campaign';
 import { migrate, newGame } from './model/engine';
+import { STORAGE_KEYS } from './model/backup';
 
-const SAVE_KEY = 'arkham-aid-save';
-const SKIP_KEY = 'arkham-aid-skip-skill-test-steps';
+const SAVE_KEY = STORAGE_KEYS.save;
+const SKIP_KEY = STORAGE_KEYS.skip;
 const MAX_HISTORY = 200;
 
 export function readSave(): GameState | null {
