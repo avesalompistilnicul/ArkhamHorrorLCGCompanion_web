@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import {
   BookOpen, Check, ChevronLeft, ClipboardList, Crown, Flag, Play, RotateCcw, ScrollText, Skull, Trash2, Trophy, Volume2,
 } from 'lucide-react';
@@ -12,6 +12,7 @@ import { BagView, GuideLink, SectionTitle } from './common';
 import { storyFor } from '../../model/story';
 import { StorySheet } from './Story';
 import { SetupGuideSheet, type SetupInfo } from './SetupGuide';
+import { CAMPAIGN_ART, CAMPAIGN_ART_FOCUS } from '../../art';
 
 const KIND_TITLE: Record<CampaignStep['kind'], string> = { prologue: 'Prologue', scenario: 'Scenario', interlude: 'Interlude', epilogue: 'Epilogue' };
 export const stepBadge = (s: CampaignStep) => s.numeral ?? KIND_TITLE[s.kind].slice(0, 3);
@@ -83,6 +84,7 @@ function Hub({ c }: { c: Campaign }) {
       </header>
       <main className="scroll flex1">
         <div className="center-col stack gap18" style={{ maxWidth: 760, padding: '16px 18px 40px' }}>
+          <div className="campaign-banner" aria-hidden style={{ backgroundImage: `url(${CAMPAIGN_ART[def.id]})`, '--focus': CAMPAIGN_ART_FOCUS[def.id] } as CSSProperties} />
           {finished && (
             <div className="framed row gap12">
               {c.outcome === 'lose' ? <Skull size={30} color="var(--blood)" /> : <Trophy size={30} color="var(--gold)" />}

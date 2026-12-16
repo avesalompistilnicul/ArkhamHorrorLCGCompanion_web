@@ -3,7 +3,7 @@ import { BookMarked, BookOpenText, ChevronLeft, ClipboardList, Crown, Flame, Inf
 import { SetupGuideSheet } from './campaign/SetupGuide';
 import { useNav } from '../nav';
 import { useStore } from '../store';
-import { Ornament, useUI } from '../ui';
+import { TitleBanner, useUI } from '../ui';
 
 /** Only two-player games are supported for now. */
 const SUPPORTED = new Set([2]);
@@ -32,11 +32,7 @@ export function Setup() {
       </header>
       <main className="scroll flex1">
         <div className="center-col stack gap22" style={{ maxWidth: 640, padding: '20px 20px 40px' }}>
-          <div className="setup-header">
-            <div className="t-title" style={{ fontSize: 32, letterSpacing: 2, color: 'var(--teal)' }}>ARKHAM HORROR</div>
-            <div className="t-heading italic" style={{ fontSize: 17, color: 'var(--frame)', marginTop: 6 }}>Quick Game · Round Tracker</div>
-            <div style={{ padding: '8px 40px 0' }}><Ornament /></div>
-          </div>
+          <TitleBanner subtitle="Quick Game · Round Tracker" />
 
           {store.hasSavedGame && (
             <button className="btn-primary" style={{ background: 'var(--teal)' }} onClick={store.loadSavedGame}>

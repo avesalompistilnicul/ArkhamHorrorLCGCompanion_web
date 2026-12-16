@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type CSSPropert
 import { Minus, Plus, Sparkle } from 'lucide-react';
 import { SKILL_ICON, type Skill } from './model/types';
 import type { RulesTarget } from './model/rules';
+import { ART } from './art';
 
 // ---------- App-wide overlays ----------
 
@@ -55,6 +56,20 @@ export function Glyph({ name, size = 18, style }: { name: string; size?: number 
 export const SkillIcon = ({ skill, size = 18 }: { skill: Skill; size?: number }) => <Glyph name={SKILL_ICON[skill]} size={size} />;
 
 /** Small ornament divider: ─── ✦ ─── */
+/** The game's title over the Rulebook's view of Arkham, as on the main menu and quick game. */
+export function TitleBanner({ subtitle }: { subtitle: string }) {
+  return (
+    <div className="title-banner">
+      <img src={ART.arkham} alt="" width={960} height={606} />
+      <div className="tb-text">
+        <div className="t-title" style={{ fontSize: 'clamp(25px, 7.5vw, 32px)', letterSpacing: 2 }}>ARKHAM HORROR</div>
+        <div className="t-heading italic" style={{ fontSize: 17, marginTop: 4 }}>{subtitle}</div>
+        <div style={{ padding: '8px 40px 0' }}><Ornament /></div>
+      </div>
+    </div>
+  );
+}
+
 export function Ornament({ color }: { color?: string }) {
   return (
     <div className="ornament" style={color ? { color } : undefined}>
