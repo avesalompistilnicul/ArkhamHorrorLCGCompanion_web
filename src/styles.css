@@ -471,31 +471,43 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 .story-steps li { margin: 4px 0; }
 .story-steps ul { padding-left: 18px; }
 
-/* ---------- Setup, step by step ---------- */
+/* ---------- Setup, step by step ----------
+   One type scale for every step, set once here and stepped up on iPad widths, so the app's own steps and the
+   guide's verbatim lines read the same however long the line is. */
 .flex2 { flex: 2; }
+.setup-guide {
+  --su-title: 20px; --su-lead: 18px; --su-body: 16px; --su-small: 13px; --su-tag: 11px; --su-set-icon: 30px;
+}
+@media (min-width: 700px) {
+  .setup-guide { --su-title: 24px; --su-lead: 21px; --su-body: 18px; --su-small: 14.5px; --su-tag: 12.5px; --su-set-icon: 36px; }
+}
+.setup-guide .t-caption { font-size: var(--su-small); }
+.setup-guide .link-btn { font-size: var(--su-small); }
 .phase-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.phase-tab { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(30, 58, 48, 0.3); background: rgba(255, 255, 255, 0.25); color: var(--ink); text-align: left; font-size: 14px; }
+.phase-tab { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(30, 58, 48, 0.3); background: rgba(255, 255, 255, 0.25); color: var(--ink); text-align: left; font-size: var(--su-body); }
 .phase-tab.on { border-color: var(--teal); background: rgba(205, 220, 210, 0.7); box-shadow: inset 0 0 0 1px var(--teal); }
-.phase-num { width: 26px; height: 26px; border-radius: 50%; background: var(--frame); color: var(--parchment); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.phase-num { width: 26px; height: 26px; border-radius: 50%; background: var(--frame); color: var(--parchment); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--su-small); flex-shrink: 0; }
 .phase-tab.on .phase-num { background: var(--teal); }
 .step-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .step-dots .dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1.5px solid var(--frame); background: transparent; }
 .step-dots .dot.done { background: rgba(30, 58, 48, 0.45); }
 .step-dots .dot.on { background: var(--teal); border-color: var(--teal); transform: scale(1.25); }
 .setup-step { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 14px; border: 1px solid rgba(30, 58, 48, 0.35); background: rgba(255, 255, 255, 0.35); min-height: 220px; }
-.setup-step-title { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--ink); }
-.setup-step-body { font-size: 15.5px; line-height: 1.45; }
+.setup-step-title { margin: 0; font-size: var(--su-title); line-height: 1.3; font-weight: 700; color: var(--ink); }
+/* A line of the campaign guide's setup, word for word: always the same size, whatever its length. */
+.setup-step-title.guide-line { font-size: var(--su-lead); font-weight: 600; line-height: 1.4; }
+.setup-step-body { font-size: var(--su-body); line-height: 1.45; }
 .guide-bullet { color: var(--teal); font-size: 0.8em; vertical-align: 0.1em; }
 .guide-sub { display: flex; gap: 8px; padding-left: 4px; }
-.guide-sub .mark { color: var(--teal); font-size: 11px; margin-top: 4px; }
-.guide-note { font-size: 14.5px; font-style: italic; color: var(--ink); opacity: 0.9; padding-left: 4px; }
+.guide-sub .mark { color: var(--teal); font-size: 0.7em; margin-top: 0.35em; flex-shrink: 0; }
+.guide-note { font-style: italic; color: var(--ink); opacity: 0.9; padding-left: 4px; }
 .guide-sub.dim, .guide-note.dim { opacity: 0.45; }
-.tag.applies { background: var(--teal); padding: 2px 8px; font-size: 11px; vertical-align: 0.1em; font-style: normal; }
-.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; padding: 10px 12px; border-radius: 10px; background: rgba(30, 58, 48, 0.06); }
-.set-cell { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--ink); }
-.choice-btn { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid rgba(30, 58, 48, 0.35); background: rgba(255, 255, 255, 0.3); color: var(--ink); font-size: 15px; }
+.tag.applies { background: var(--teal); padding: 2px 8px; font-size: var(--su-tag); vertical-align: 0.1em; font-style: normal; font-weight: 600; }
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px 12px; padding: 10px 12px; border-radius: 10px; background: rgba(30, 58, 48, 0.06); }
+@media (min-width: 700px) { .set-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+.set-cell { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--su-body); line-height: 1.2; color: var(--ink); }
+.choice-btn { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid rgba(30, 58, 48, 0.35); background: rgba(255, 255, 255, 0.3); color: var(--ink); font-size: var(--su-body); }
 .choice-btn.on { border-color: var(--teal); background: rgba(205, 220, 210, 0.7); }
-.setup-step-title.long { font-size: 17px; font-weight: 600; line-height: 1.4; }
 
 /* ---------- Rulebook artwork (src/art.ts) ---------- */
 .title-banner {
@@ -530,3 +542,34 @@ details.disclosure[open] > summary .chev { transform: rotate(90deg); }
 }
 .choice-art { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; align-self: center; border: 1px solid rgba(30, 58, 48, 0.4); }
 @media (min-width: 700px) { .campaign-banner { height: 200px; } }
+
+/* ---------- Action details (before an action is taken) ---------- */
+.dialog.action-details { color: var(--ink); max-width: 460px; max-height: min(88vh, 760px); display: flex; flex-direction: column; animation: rise .16s ease; }
+.ad-head { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: var(--frame); color: var(--parchment); border-bottom: 2px solid var(--gold); flex-shrink: 0; }
+.ad-head.blood { background: var(--blood); }
+.ad-icon { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(168, 135, 58, 0.8); }
+.ad-title { font-weight: 700; font-size: 19px; }
+.ad-sub { font-size: 12px; font-weight: 500; color: var(--gold); }
+.ad-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.ad-summary { margin: 0; font-size: 16px; line-height: 1.4; }
+.ad-facts { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-soft); }
+.ad-warning { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.35; padding: 10px; border-radius: 8px; background: rgba(139, 42, 34, 0.9); color: var(--parchment); }
+.ad-official { display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 10px; background: rgba(205, 220, 210, 0.45); border: 1px solid rgba(46, 107, 100, 0.35); font-size: 14px; line-height: 1.4; }
+.ad-official p { margin: 0; }
+.ad-official p.bullet { padding-left: 14px; position: relative; }
+.ad-official p.bullet::before { content: '◆'; position: absolute; left: 0; top: 0.2em; font-size: 0.6em; color: var(--teal); }
+.ad-official-head { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal); }
+.ad-actions { display: flex; gap: 10px; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(30, 58, 48, 0.25); flex-shrink: 0; }
+.ad-actions .btn-secondary { flex: 1; min-height: 48px; }
+.ad-actions .btn-primary { flex: 2; width: auto; }
+.btn-primary.blood { background: var(--blood); }
+.spinner.small { width: 16px; height: 16px; border-width: 2px; }
+@media (min-width: 700px) {
+  .dialog.action-details { max-width: 540px; }
+  .ad-title { font-size: 22px; }
+  .ad-sub { font-size: 13.5px; }
+  .ad-summary { font-size: 18px; }
+  .ad-facts, .ad-warning { font-size: 15px; }
+  .ad-official { font-size: 16px; }
+  .ad-official-head { font-size: 12px; }
+}

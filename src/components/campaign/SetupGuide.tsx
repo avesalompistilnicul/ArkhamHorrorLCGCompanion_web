@@ -6,7 +6,7 @@
 //     scenario reference card.
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Check, Play } from 'lucide-react';
-import { Glyph, Sheet, useUI } from '../../ui';
+import { Glyph, Sheet, useUI, useWidth } from '../../ui';
 import { bagSize, campaignDef, CORE_INVESTIGATORS, DIFFICULTY_TITLE, type CampaignDef, type CampaignStep, type ChaosBag, type Difficulty } from '../../model/campaigns';
 import { applies, guideSetup, guideSteps, SETUP_VARIANTS, type SetupBlock } from '../../model/setup';
 import type { RulesDocument } from '../../model/rules';
@@ -29,7 +29,7 @@ export interface SetupInfo {
 }
 
 type Link = { doc: RulesDocument; page: number; label: string };
-interface Step { key: string; title: ReactNode; body?: ReactNode; link?: Link[]; choice?: boolean; long?: boolean }
+interface Step { key: string; title: ReactNode; body?: ReactNode; link?: Link[]; choice?: boolean; /** a line of the guide's setup, word for word */ guide?: boolean }
 interface Phase { id: 'players' | 'scenario'; title: string; steps: Step[] }
 
 /** Text with the guide's inline symbols ({g:name}) drawn with the game's icons. */
@@ -41,7 +41,7 @@ export function GuideText({ text }: { text: string }) {
 }
 
 /** An encounter set's icon, drawn from the campaign guide. */
-export function SetIcon({ icon, size = 30 }: { icon: string; size?: number }) {
+export function SetIcon({ icon, size = 30 }: { icon: string; size?: number | string }) {
   const url = `url(img/sets/${icon}.svg)`;
   return <span className="glyph" aria-hidden style={{ width: size, height: size, WebkitMaskImage: url, maskImage: url }} />;
 }
@@ -51,7 +51,7 @@ function SetGrid({ sets }: { sets: Extract<SetupBlock, { kind: 'sets' }>['sets']
     <div className="set-grid">
       {sets.map((s) => (
         <div key={s.name} className="set-cell">
-          {s.icon ? <SetIcon icon={s.icon} /> : <span style={{ width: 30 }} />}
+          {s.icon ? <SetIcon icon={s.icon} size="var(--su-set-icon)" /> : <span style={{ width: 'var(--su-set-icon)', flexShrink: 0 }} />}
           <span>{s.name}{s.core && <sup title="Found in the core set">*</sup>}</span>
         </div>
       ))}
@@ -64,7 +64,7 @@ function Applies({ on }: { on: boolean | undefined }) {
   return on ? <span className="tag applies">Applies to you</span> : null;
 }
 
-export function setupPhases(info: SetupInfo, variant: string | null, setVariant: (v: string) => void): Phase[] {
+export function setupPhases(info: SetupInfo, variant: string | null, setVariant: (v: string) => void, roomy = false): Phase[] {
   const def = info.def ? campaignDef(info.def) : null;
   const step = info.step ?? null;
   const core = (name: string) => CORE_INVESTIGATORS.find((c) => c.name === name);
@@ -118,7 +118,7 @@ export function setupPhases(info: SetupInfo, variant: string | null, setVariant:
     : info.standalone ? 'Put in the standalone chaos bag:' : def ? `Put in the campaign chaos bag for ${info.difficulty ? `${DIFFICULTY_TITLE[info.difficulty]} difficulty` : 'your difficulty'}:` : 'Put in the chaos tokens the campaign setup lists for your difficulty. Return the others to the box.';
   scenario.push(
     { key: 's-pool', title: 'Make the token pool', body: <>Damage, horror, clue/doom, resource and connector tokens within reach of everyone.</> },
-    { key: 's-bag', title: <>Fill the chaos bag{info.bag ? ` · ${bagSize(info.bag)} tokens` : ''}</>, body: <div className="stack gap8"><span>{bagNote}</span>{info.bag && <BagView bag={info.bag} size={26} />}</div> },
+    { key: 's-bag', title: <>Fill the chaos bag{info.bag ? ` · ${bagSize(info.bag)} tokens` : ''}</>, body: <div className="stack gap8"><span>{bagNote}</span>{info.bag && <BagView bag={info.bag} size={roomy ? 32 : 26} />}</div> },
   );
   if (info.standalone && def && step?.standalonePage) {
     scenario.push({ key: 's-standalone', title: 'Standalone mode', body: <>Set up the campaign log as the guide’s standalone section says, before the scenario setup.</>, link: [{ doc: def.guide, page: step.standalonePage, label: `Standalone mode p. ${step.standalonePage}` }] });
@@ -147,7 +147,7 @@ export function setupPhases(info: SetupInfo, variant: string | null, setVariant:
     if (steps.length && /^You are now ready to begin/.test(steps[steps.length - 1].text)) steps.pop();
     steps.forEach((g, n) => {
       scenario.push({
-        key: `g-${key}-${n}`, long: g.text.length > 70,
+        key: `g-${key}-${n}`, guide: true,
         title: <><span className="guide-bullet">✦</span> <GuideText text={g.text} /> <Applies on={applies(g.text, ctx)} /></>,
         body: g.children.length ? <div className="stack gap8">{g.children.map((c, i) => {
           if (c.kind === 'sets') return <SetGrid key={i} sets={c.sets} />;
@@ -187,7 +187,8 @@ export function setupPhases(info: SetupInfo, variant: string | null, setVariant:
 export function SetupGuideSheet({ info, onClose, onBegin }: { info: SetupInfo; onClose: () => void; onBegin?: () => void }) {
   const ui = useUI();
   const [variant, setVariant] = useState<string | null>(null);
-  const phases = useMemo(() => setupPhases(info, variant, setVariant), [info, variant]);
+  const roomy = useWidth() >= 700;
+  const phases = useMemo(() => setupPhases(info, variant, setVariant, roomy), [info, variant, roomy]);
   const [phase, setPhase] = useState(0);
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<Set<string>>(new Set());
@@ -219,7 +220,7 @@ export function SetupGuideSheet({ info, onClose, onBegin }: { info: SetupInfo; o
         <div className="side right">{onBegin && <button className="text-btn" onClick={onBegin}>Skip to start</button>}</div>
       </header>
       <div className="scroll flex1">
-        <div className="center-col stack gap14" style={{ maxWidth: 700, padding: '14px 16px 40px' }}>
+        <div className="setup-guide center-col stack gap14" style={{ maxWidth: 760, padding: '14px 16px 40px' }}>
           <div className="phase-tabs" role="tablist">
             {phases.map((p, i) => {
               const n = p.steps.filter((s) => done.has(s.key)).length;
@@ -237,7 +238,7 @@ export function SetupGuideSheet({ info, onClose, onBegin }: { info: SetupInfo; o
 
           <article className="setup-step" aria-live="polite">
             <div className="t-caption soft">{ph.title} · {index + 1} of {ph.steps.length}</div>
-            <h2 className={'setup-step-title' + (st.long ? ' long' : '')}>{st.title}</h2>
+            <h2 className={'setup-step-title' + (st.guide ? ' guide-line' : '')}>{st.title}</h2>
             {st.body && <div className="setup-step-body">{st.body}</div>}
             {st.link && (
               <div className="row gap12" style={{ flexWrap: 'wrap' }}>
