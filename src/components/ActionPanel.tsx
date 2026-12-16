@@ -6,6 +6,7 @@ import { useGame, useStore } from '../store';
 import { ACTIONS, ACTION_SUMMARY, ACTION_TITLE, type ActionKind, SKILL_TITLE, provokesAoO, testedSkill } from '../model/types';
 import { gainAction, resign, takeAction } from '../model/engine';
 import { ActionPips, Dialog, Glyph, Rich, SkillIcon, useRoomy } from '../ui';
+import { ActionDetails } from './ActionDetails';
 
 const ICON: Partial<Record<ActionKind, typeof Hand>> = {
   move: Footprints, draw: Layers, resource: CircleDollarSign, play: Hand, activate: ArrowRightCircle,
@@ -17,18 +18,23 @@ export function ActionPanel() {
   const state = useGame();
   const store = useStore();
   const roomy = useRoomy();
-  const [pending, setPending] = useState<ActionKind | null>(null);
-  const [confirmResign, setConfirmResign] = useState(0); // resigning ends the game, so it asks twice
+  // Every action opens its details first and is only taken on Confirm. Resigning ends the game, so it asks once more.
+  const [selected, setSelected] = useState<ActionKind | null>(null);
+  const [confirmResign, setConfirmResign] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   if (state.activeIndex == null) return null;
   const inv = state.investigators[state.activeIndex];
   const none = state.actionsRemaining === 0;
 
-  const perform = (a: ActionKind) => store.mutate((s) => takeAction(s, a));
-  const tap = (a: ActionKind) => {
-    if (a === 'resign') setConfirmResign(1);
-    else if (inv.isEngaged && provokesAoO(a)) setPending(a);
-    else perform(a);
+  const confirm = (a: ActionKind) => {
+    setSelected(null);
+    if (a === 'resign') setConfirmResign(true);
+    else store.mutate((s) => takeAction(s, a));
+  };
+  const actionIcon = (a: ActionKind, size: number) => {
+    const skill = testedSkill(a);
+    const Icon = ICON[a];
+    return skill ? <SkillIcon skill={skill} size={size + 4} /> : a === 'activate' ? <Glyph name="action" size={size} /> : Icon && <Icon size={size} />;
   };
 
   return (
@@ -62,7 +68,7 @@ export function ActionPanel() {
           const aoo = inv.isEngaged && provokesAoO(a);
           const iconSize = roomy ? 34 : 22;
           return (
-            <button key={a} className="action-btn" disabled={none} onClick={() => tap(a)} title={ACTION_SUMMARY[a]}>
+            <button key={a} className="action-btn" disabled={none} onClick={() => setSelected(a)} title={ACTION_SUMMARY[a]}>
               <span style={{ width: iconSize, display: 'inline-flex', justifyContent: 'center', flexShrink: 0 }}>
                 {skill ? <SkillIcon skill={skill} size={iconSize} /> : a === 'activate' ? <Glyph name="action" size={roomy ? 28 : 19} /> : Icon && <Icon size={roomy ? 28 : 19} />}
               </span>
@@ -85,23 +91,16 @@ export function ActionPanel() {
 
       <div className="t-caption" style={{ opacity: 0.85 }}>Fast cards and <Rich text="⚡" /> abilities don't cost an action. Use them in the player window above.</div>
 
-      {pending && (
-        <Dialog title="Attack of Opportunity"
-          message={`After paying this action's cost, each ready enemy engaged with ${inv.name} attacks (damage and horror). These attacks don't exhaust the enemies. Then the ${ACTION_TITLE[pending]} action resolves.`}
-          actions={[{ label: `Take ${ACTION_TITLE[pending]} action`, onSelect: () => perform(pending) }, { label: 'Cancel', role: 'cancel' }]}
-          onClose={() => setPending(null)} />
+      {selected && (
+        <ActionDetails action={selected} investigator={inv.name} actionsRemaining={state.actionsRemaining}
+          provokes={inv.isEngaged && provokesAoO(selected)} icon={actionIcon(selected, 24)}
+          onConfirm={() => confirm(selected)} onCancel={() => setSelected(null)} />
       )}
-      {confirmResign === 1 && (
-        <Dialog title="End the game?"
-          message={`${inv.name} resigns and the game ends here. Next you'll check the scenario's resign conditions in the campaign guide.`}
-          actions={[{ label: 'Resign', role: 'destructive', onSelect: () => setTimeout(() => setConfirmResign(2), 0) }, { label: 'Keep Playing', role: 'cancel' }]}
-          onClose={() => setConfirmResign(0)} />
-      )}
-      {confirmResign === 2 && (
+      {confirmResign && (
         <Dialog title="Are you sure?"
-          message={`Confirm once more that ${inv.name} resigns. The round tracker stops here.`}
+          message={`${inv.name} resigns and the game ends here. Next you'll check the scenario's resign conditions in the campaign guide.`}
           actions={[{ label: 'Yes, End the Game', role: 'destructive', onSelect: () => store.mutate(resign) }, { label: 'Keep Playing', role: 'cancel' }]}
-          onClose={() => setConfirmResign(0)} />
+          onClose={() => setConfirmResign(false)} />
       )}
     </div>
   );
